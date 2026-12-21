@@ -47,12 +47,12 @@ async function loadArticle() {
 		return;
 	}
 
-	document.title = `$ {art.title} - NEXUS`;
+	document.title = `${art.title} - NEXUS`;
 document.getElementById("cat-label").textContent = `| Category:
-	        $ {art.category}`;
-	document.getElementById("title").innerHTML = `<tt>$ {escapeHtml(art.title)}</tt>`;
+	        ${art.category}`;
+	document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
 	document.getElementById("body").innerHTML =
-	    `<tt>$ {escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
+	    `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
 }
 
 loadArticle();
