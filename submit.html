@@ -66,8 +66,7 @@ function setStatus(msg, color = "black") {
 }
 
 f2.addEventListener("input", () => {
-wordCountEl.innerHTML = `<tt>Words:
-	                        $ {countWords(f2.value)} (Min: $ {MIN_WORDS})</tt>`;
+wordCountEl.innerHTML = `<tt>Words: ${countWords(f2.value)} (Min: ${MIN_WORDS})</tt>`;
 });
 
 form.addEventListener("submit", async (e) => {
