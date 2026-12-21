@@ -34,6 +34,12 @@ function escapeHtml(str) {
 	                                       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[m]));
 }
+	function formatDate(isoString) {
+  if (!isoString) return "";
+  const d = new Date(isoString);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleString();
+}
+													  
 
 async function loadArticle() {
 	if (!id) {
@@ -41,11 +47,12 @@ async function loadArticle() {
 		return;
 	}
 
-	const { data: art, error } = await supabase
-	                             .from("articles")
-	                             .select("id, title, category, body")
-	                             .eq("id", id)
-	                             .single();
+const { data: art, error } = await supabase
+  .from("articles")
+  .select("id, title, author, category, body, created_at")
+  .eq("id", id)
+  .single();
+
 
 	if (error || !art) {
 		document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
