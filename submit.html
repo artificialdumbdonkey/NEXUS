@@ -19,6 +19,11 @@
                               <input id="f1" name="title" type="text" size="30" placeholder="Enter story title" required>
                                         </div>
                                         <br>
+			  							<div>
+  							   <label for="author"><tt>Author: </tt></label>
+ 							   <input id="author" name="author" type="text" size="30" placeholder="Anonymous">
+										</div>
+										<br>
                                         <div>
                                         <label for="cat"><tt>Category:
 	                                                </tt></label>
@@ -50,6 +55,7 @@ const supabase = createClient(
 const MIN_WORDS = 150;
 const form = document.getElementById("nexus-form");
 const f1 = document.getElementById("f1");
+const authorInput = document.getElementById("author");																																		
 const cat = document.getElementById("cat");
 const f2 = document.getElementById("f2");
 const wordCountEl = document.getElementById("word-count");
@@ -73,6 +79,7 @@ form.addEventListener("submit", async (e) => {
 	e.preventDefault();
 
 	const title = f1.value.trim();
+	const author = authorInput.value.trim() || "Anonymous";
 	const category = cat.value;
 	const body = f2.value.trim();
 	const word_count = countWords(body);
@@ -92,7 +99,7 @@ form.addEventListener("submit", async (e) => {
 
 	const { data, error } = await supabase
 	                        .from("articles")
-	                        .insert([ { title, category, body, word_count }])
+	                        .insert([{ title, author, category, body, word_count }])
 	                        .select("id")
 	                        .single();
 
