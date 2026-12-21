@@ -98,7 +98,7 @@ form.addEventListener("submit", async (e) => {
 	                        .single();
 
 	if (error) {
-		setStatus("could not submit article. please check your input and try again.", "red");
+		setStatus("could not submit article. please check your input and try again!", "red");
 		submitBtn.disabled = false;
 		return;
 	}
