@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+           <head>
+           <meta charset="UTF-8">
+                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                    <title>Article - NEXUS</title>
+                                    </head>
+                                    <body>
+                                    <p><tt><a href="index.html"><button type="button">&lt;
+- Back to NEXUS</button></a> <span id="cat-label"></span></tt></p>
+                                      <h1 id="title"><tt>Loading...</tt></h1>
+                                              <p id="body"><tt></tt></p>
+
+                                                      <script type="module">
+                                                              import {
+	createClient
+}
+from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+                     "https://zcjljunhiipjstsxwizp.supabase.co",
+                     "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
+                 );
+
+const id = new URLSearchParams(window.location.search).get("id");
+
+function escapeHtml(str) {
+	return String(str).replace(/[&<>"']/g, (m) => ({
+	                                       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[m]));
+}
+
+async function loadArticle() {
+	if (!id) {
+		document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
+		return;
+	}
+
+	const { data: art, error } = await supabase
+	                             .from("articles")
+	                             .select("id, title, category, body")
+	                             .eq("id", id)
+	                             .single();
+
+	if (error || !art) {
+		document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
+		return;
+	}
+
+	document.title = `$ {art.title} - NEXUS`;
+document.getElementById("cat-label").textContent = `| Category:
+	        $ {art.category}`;
+	document.getElementById("title").innerHTML = `<tt>$ {escapeHtml(art.title)}</tt>`;
+	document.getElementById("body").innerHTML =
+	    `<tt>$ {escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
+}
+
+loadArticle();
+</script>
+</body>
+</html>
