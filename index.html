@@ -53,7 +53,7 @@ const { data: articles } = await supabase
 if (articles && articles.length) {
 	const feat = articles.find((a) => a.is_featured) || articles[0];
 	document.getElementById("featured").innerHTML =
-	    `<tt><text><i>$ {esc(feat.title)}</i> • • • </text></tt>` +
+	    `<tt><text><i>${esc(feat.title)}</i> • • • </text></tt>` +
 	    `<a href="article.html?id=${encodeURIComponent(feat.id)}"><button>test</button></a>`;
 
 	for (const details of document.querySelectorAll("details[data-cat]")) {
@@ -63,9 +63,9 @@ if (articles && articles.length) {
 
 		const summary = details.querySelector("summary").outerHTML;
 		const rows = items.map((a) =>
-		`<p><tt>$ {esc(a.title)}  • • • </tt><a href="article.html?id=${encodeURIComponent(a.id)}"><button>Press here</button></a></p>`
+		`<p><tt>${esc(a.title)}  • • • </tt><a href="article.html?id=${encodeURIComponent(a.id)}"><button>Press here</button></a></p>`
 		                      ).join("\n");
-		details.innerHTML = `$ {summary}\n$ {rows}`;
+		details.innerHTML = `${summary}\n${rows}`;
 	}
 }
 </script>
