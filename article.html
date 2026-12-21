@@ -10,6 +10,11 @@
 - Back to NEXUS</button></a> <span id="cat-label"></span></tt></p>
                                       <h1 id="title"><tt>Loading...</tt></h1>
                                               <p id="body"><tt></tt></p>
+											  <hr>
+											  <footer>
+                                                     <p id="article-footer"><tt></tt></p>
+											  </footer>
+
 
                                                       <script type="module">
                                                               import {
@@ -53,6 +58,11 @@ document.getElementById("cat-label").textContent = `| Category:
 	document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
 	document.getElementById("body").innerHTML =
 	    `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
+	const authorName = art.author || "Anonymous";
+const publishedText = formatDate(art.created_at);
+document.getElementById("article-footer").innerHTML =
+  `<tt>By <i>${escapeHtml(authorName)}</i>${publishedText ? ` • Published ${escapeHtml(publishedText)}` : ""}</tt>`;
+
 }
 
 loadArticle();
