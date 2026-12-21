@@ -54,7 +54,7 @@ if (articles && articles.length) {
 	const feat = articles.find((a) => a.is_featured) || articles[0];
 	document.getElementById("featured").innerHTML =
 	    `<tt><text><i>${esc(feat.title)}</i> • • • </text></tt>` +
-	    `<a href="article.html?id=${encodeURIComponent(feat.id)}"><button>test</button></a>`;
+	    `<a href="article.html?id=${encodeURIComponent(feat.id)}"><button>READ PEAK!</button></a>`;
 
 	for (const details of document.querySelectorAll("details[data-cat]")) {
 		const cat = details.dataset.cat;
