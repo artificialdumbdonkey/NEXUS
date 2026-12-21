@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+           <head>
+           <meta charset="UTF-8">
+                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                    <title>Submit to NEXUS</title>
+                                    </head>
+                                    <body>
+                                    <p><tt><a href="index.html"><button type="button">&lt;
+- Back to NEXUS</button></a></tt></p>
+    <h1><tt>SUBMIT AN ARTICLE TO NEXUS</tt></h1>
+
+    <p id="status-msg"><tt></tt></p>
+
+          <form id="nexus-form">
+                   <div>
+                   <label for="f1"><tt>Title:
+                              </tt></label>
+                              <input id="f1" name="title" type="text" size="30" placeholder="Enter story title" required>
+                                        </div>
+                                        <br>
+                                        <div>
+                                        <label for="cat"><tt>Category:
+	                                                </tt></label>
+	                                                <select id="cat" name="category" required>
+	                                                        <option value="FANTASY">FANTASY</option>
+	                                                                <option value="FANFIC">FANFIC</option>
+	                                                                        <option value="FICTION">FICTION</option>
+	                                                                                <option value="NONFICTION/RANTS">NONFICTION/RANTS</option>
+	                                                                                        </select>
+	                                                                                        </div>
+	                                                                                        <br>
+	                                                                                        <div>
+	                                                                                        <label for="f2"><tt>article contents here</tt></label><br>
+		                                                                                                <textarea id="f2" name="story" rows="12" cols="50" placeholder="Four score and seven years ago..." required></textarea>
+		                                                                                                        </div>
+		                                                                                                        <br>
+		                                                                                                        <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
+			                                                                                                                <button id="submit-btn" type="submit">Submit Article</button>
+			                                                                                                                        </form>
+
+			                                                                                                                        <script type="module">
+			                                                                                                                                import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+                     "https://zcjljunhiipjstsxwizp.supabase.co",
+                     "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
+                 );
+
+const MIN_WORDS = 150;
+const form = document.getElementById("nexus-form");
+const f1 = document.getElementById("f1");
+const cat = document.getElementById("cat");
+const f2 = document.getElementById("f2");
+const wordCountEl = document.getElementById("word-count");
+const statusEl = document.getElementById("status-msg");
+const submitBtn = document.getElementById("submit-btn");
+
+function countWords(text) {
+	const trimmed = text.trim();
+	return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+function setStatus(msg, color = "black") {
+	statusEl.innerHTML = `<tt style="color: ${color};">$ {msg}</tt>`;
+}
+
+f2.addEventListener("input", () => {
+wordCountEl.innerHTML = `<tt>Words:
+	                        $ {countWords(f2.value)} (Min: $ {MIN_WORDS})</tt>`;
+});
+
+form.addEventListener("submit", async (e) => {
+	e.preventDefault();
+
+	const title = f1.value.trim();
+	const category = cat.value;
+	const body = f2.value.trim();
+	const word_count = countWords(body);
+
+	if (!title || !body) {
+		setStatus("fill out BOTH a title and a story", "red");
+		return;
+	}
+
+	if (word_count < MIN_WORDS) {
+		setStatus(`word count minimum is $ {MIN_WORDS} words (currently $ {word_count}).`, "red");
+		return;
+	}
+
+	submitBtn.disabled = true;
+	setStatus("publishing to NEXUS...", "black");
+
+	const { data, error } = await supabase
+	                        .from("articles")
+	                        .insert([ { title, category, body, word_count }])
+	                        .select("id")
+	                        .single();
+
+	if (error) {
+		setStatus("could not submit article. please check your input and try again.", "red");
+		submitBtn.disabled = false;
+		return;
+	}
+
+	form.reset();
+	wordCountEl.innerHTML = `<tt>Words: 0 (Min: $ {MIN_WORDS})</tt>`;
+	setStatus(
+	    `published! <a href="article.html?id=${encodeURIComponent(data.id)}">view your article</a> or <a href="index.html">return to NEXUS</a>.`,
+	    "green"
+	);
+	submitBtn.disabled = false;
+});
+</script>
+</body>
+</html>
