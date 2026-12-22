@@ -51,6 +51,23 @@ dialog::backdrop {
 	                                                                        <option value="FICTION">FICTION</option>
 	                                                                                <option value="NONFICTION/RANTS">NONFICTION/RANTS</option>
 	                                                                                        </select>
+											<div id="fanfic-fields" hidden>
+  <br>
+  <label for="fanfic-medium"><tt>Fanfic source type: </tt></label>
+  <select id="fanfic-medium" name="fanfic_medium">
+    <option value="Book">Book</option>
+    <option value="Anime">Anime</option>
+    <option value="Manga">Manga</option>
+    <option value="Comic">Comic</option>
+    <option value="Movie">Movie</option>
+    <option value="TV show/series">TV show/series</option>
+    <option value="Other">Other</option>
+  </select>
+  <input id="fanfic-medium-other" name="fanfic_medium_other" type="text" size="20" placeholder="Specify other..." hidden>
+  <br><br>
+  <label for="fanfic-source-title"><tt>Original title (book/anime/manga/comic/etc.): </tt></label>
+  <input id="fanfic-source-title" name="fanfic_source_title" type="text" size="30" placeholder="Enter original name">
+</div>
 	                                                                                        </div>
 	                                                                                        <br>
 	                                                                                        <div>
@@ -184,6 +201,21 @@ Light-hearted or comedic conflict; everyday or mild moods and challenges; normal
   const confirmPublishBtn = document.getElementById("confirm-publish-btn");
   const rulesDialogStatus = document.getElementById("rules-dialog-status");
 
+	const fanficFields = document.getElementById("fanfic-fields");
+const fanficMedium = document.getElementById("fanfic-medium");
+const fanficMediumOther = document.getElementById("fanfic-medium-other");
+const fanficSourceTitle = document.getElementById("fanfic-source-title");
+
+function syncFanficInputs() {
+  const isFanfic = cat.value === "FANFIC";
+  fanficFields.hidden = !isFanfic;
+  fanficMediumOther.hidden = !(isFanfic && fanficMedium.value === "Other");
+}
+
+cat.addEventListener("change", syncFanficInputs);
+fanficMedium.addEventListener("change", syncFanficInputs);
+syncFanficInputs();
+	
   let pendingArticlePayload = null;
 
   function countWords(text) {
@@ -220,18 +252,37 @@ function getSelectedWarnings() {
     const title = f1.value.trim();
     const author = authorInput.value.trim() || "Anonymous";
     const category = cat.value;
-    const body = f2.value.trim();
-    const word_count = countWords(body);
 
-    if (!title || !body) {
-      setStatus("fill out BOTH a title and a story", "red");
-      return;
-    }
 
-    if (word_count < MIN_WORDS) {
-      setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
-      return;
-    }
+let body = f2.value.trim();
+
+if (!title || !body) {
+  setStatus("fill out BOTH a title and a story", "red");
+  return;
+}
+
+if (category === "FANFIC") {
+  const mediumLabel =
+    fanficMedium.value === "Other"
+      ? (fanficMediumOther.value.trim() || "Other")
+      : fanficMedium.value;
+  const sourceTitle = fanficSourceTitle.value.trim();
+
+  if (!sourceTitle) {
+    setStatus("please enter the original name of the work for fanfic.", "red");
+    return;
+  }
+
+  const fanficHeader = `[Fanfic | ${mediumLabel}: ${sourceTitle}]`;
+  body = `${fanficHeader}\n\n${body}`;
+}
+
+const word_count = countWords(body);
+
+if (word_count < MIN_WORDS) {
+  setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
+  return;
+}
 
     pendingArticlePayload = { title, author, category, body, word_count };
     warnS.checked = false;
@@ -310,6 +361,11 @@ function getSelectedWarnings() {
     pendingArticlePayload = null;
     rulesDialog.close();
     form.reset();
+
+    fanficMediumOther.value = "";
+    fanficSourceTitle.value = "";
+    syncFanficInputs();
+	  
     wordCountEl.innerHTML = `<tt>Words: 0 (Min: ${MIN_WORDS})</tt>`;
     setStatus(
       `published! <a href="article.html?id=${encodeURIComponent(data.id)}">view your article</a> or <a href="index.html">return to NEXUS</a>.`,
