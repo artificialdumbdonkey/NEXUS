@@ -54,20 +54,20 @@ dialog::backdrop {
     <p>
       <label for="report-reason"><tt>Reason:</tt></label><br>
       <select id="report-reason" required>
-        <option value="Spam or low-effort / stub">Spam or low-effort / stub</option>
-        <option value="Harassment or hate">Harassment or hate</option>
-        <option value="NSFW or inappropriate">NSFW or inappropriate</option>
-        <option value="Plagiarism or copyright">Plagiarism or copyright</option>
-        <option value="Other">Other</option>
+        <option value="SPAM (not the canned meat) or 0 effort">SPAM (not the canned meat) or 0 effort</option>
+        <option value="harassment, hate or being mean">harassment, hate or being mean</option>
+        <option value="inappropriate or NSFW">inappropriate or NSFW</option>
+        <option value="plagiarism or copyright">plagiarism or copyright</option>
+        <option value="other">other</option>
       </select>
     </p>
     <p>
-      <label for="report-details"><tt>Details (optional):</tt></label><br>
-      <textarea id="report-details" rows="3" cols="36" maxlength="1000" placeholder="Anything specific to check?"></textarea>
+      <label for="report-details"><tt>details (optional):</tt></label><br>
+      <textarea id="report-details" rows="3" cols="36" maxlength="1000" placeholder="DO NOT TROLL. DO NOT SEND REPORTS IF THEY ARE NOT REAL. PLEASE DO NOT WASTE MY TIME..."></textarea>
     </p>
     <p id="report-status"><tt></tt></p>
     <p>
-      <button type="submit" id="submit-report-btn"><tt>Send report</tt></button>
+      <button type="submit" id="submit-report-btn"><tt>Send Report</tt></button>
       <button type="button" id="cancel-report-btn"><tt>Cancel</tt></button>
     </p>
   </form>
@@ -182,7 +182,7 @@ reportForm.addEventListener("submit", async (e) => {
   if (!currentArticleId) return;
 
   submitReportBtn.disabled = true;
-  reportStatus.innerHTML = "<tt>Sending...</tt>";
+  reportStatus.innerHTML = "<tt>sending...</tt>";
 
   const { error: reportError } = await supabase
     .from("article_reports")
