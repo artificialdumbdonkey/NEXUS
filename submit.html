@@ -22,6 +22,8 @@ dialog::backdrop {
 }
 
 			   </style>
+			   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
                                     </head>
                                     <body>
                                     <p><tt><a href="index.html"><button type="button">&lt;
@@ -76,6 +78,8 @@ dialog::backdrop {
 		                                                                                                        </div>
 		                                                                                                        <br>
 		                                                                                                        <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
+			  <div class="cf-turnstile" data-sitekey="0x4AAAAAAG9I2BHMMh2y-hzw"></div>
+
 			                                                                                                                <button id="submit-btn" type="submit">Submit Article</button>
 			                                                                                                                        </form>
 <!-- NEW: content warning-->
@@ -283,6 +287,11 @@ if (word_count < MIN_WORDS) {
   setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
   return;
 }
+	  const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+if (!captchaToken) {
+  setStatus("please wait for the security check above the submit button to finish!", "red");
+  return;
+}
 
     pendingArticlePayload = { title, author, category, body, word_count };
     warnS.checked = false;
@@ -331,6 +340,12 @@ if (word_count < MIN_WORDS) {
       return;
     }
 
+    const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+    if (!captchaToken) {
+      rulesDialogStatus.innerHTML = "<tt>Bot check expired or missing. Please close and try again.</tt>";
+      return;
+    }
+
     const finalPayload = {
       ...pendingArticlePayload,
       content_warnings: getSelectedWarnings(),
@@ -339,9 +354,24 @@ if (word_count < MIN_WORDS) {
     submitBtn.disabled = true;
     confirmPublishBtn.disabled = true;
     backToWarningsBtn.disabled = true;
-    rulesDialogStatus.innerHTML = "<tt>Publishing...</tt>";
+    rulesDialogStatus.innerHTML = "<tt>Verifying &amp; publishing...</tt>";
     setStatus("publishing to NEXUS...", "black");
 
+    // 1. Verify Turnstile token via Supabase Anonymous Auth
+    const { error: authError } = await supabase.auth.signInAnonymously({
+      options: { captchaToken }
+    });
+
+    if (authError) {
+      backToWarningsBtn.disabled = false;
+      confirmPublishBtn.disabled = false;
+      submitBtn.disabled = false;
+      if (window.turnstile) window.turnstile.reset();
+      rulesDialogStatus.innerHTML = `<tt>Security check failed: ${authError.message}</tt>`;
+      return;
+    }
+
+    // 2. Insert the article row
     const { data, error } = await supabase
       .from("articles")
       .insert([finalPayload])
@@ -349,6 +379,7 @@ if (word_count < MIN_WORDS) {
       .single();
 
     backToWarningsBtn.disabled = false;
+    if (window.turnstile) window.turnstile.reset();
 
     if (error) {
       confirmPublishBtn.disabled = false;
@@ -373,6 +404,7 @@ if (word_count < MIN_WORDS) {
     );
     submitBtn.disabled = false;
   });
+
 </script>
 
 </body>
