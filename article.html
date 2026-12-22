@@ -67,9 +67,10 @@ async function loadArticle() {
 
 const { data: art, error } = await supabase
   .from("articles")
-  .select("id, title, author, category, body, created_at")
+  .select("id, title, author, category, body, created_at, views")
   .eq("id", id)
   .single();
+
 
 
 	if (error || !art) {
@@ -77,14 +78,22 @@ const { data: art, error } = await supabase
 		return;
 	}
 
+let viewsCount = Number(art.views ?? 0);
+
 const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 const key = `nexus_view_${art.id}`;
 const lastViewed = Number(localStorage.getItem(key) || 0);
 
 if (Date.now() - lastViewed > COOLDOWN_MS) {
   localStorage.setItem(key, String(Date.now()));
-  await supabase.rpc("increment_article_views", { article_id: art.id });
+  const { error: rpcError } = await supabase.rpc("increment_article_views", {
+    article_id: art.id,
+  });
+  if (!rpcError) {
+    viewsCount += 1;
+  }
 }
+
 
 
 	
@@ -96,7 +105,6 @@ document.getElementById("cat-label").textContent = `| Category:
 	    `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
 	const authorName = art.author || "Anonymous";
 const publishedText = formatDate(art.created_at);
-const viewsCount = Number(art.views ?? 0);
 document.getElementById("article-footer").innerHTML =
   `<tt>By <i>${escapeHtml(authorName)}</i>${publishedText ? ` • Published ${escapeHtml(publishedText)}` : ""} • ${viewsCount} ${viewsCount === 1 ? "view" : "views"}</tt>`;
 
