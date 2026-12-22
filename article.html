@@ -32,14 +32,26 @@
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.35);
 }
+				   #content-gate {
+  border: 1px solid #1a1a1a;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  background: #fafafa;
+}
 
 </style>
 
            </head>
+
+
+		
+	</div>
                                     <body>
+		
                                     <p><tt><a href="index.html"><button type="button">&lt;
 - Back to NEXUS</button></a> <span id="cat-label"></span></tt></p>
                                       <h1 id="title"><tt>Loading...</tt></h1>
+																			<div id="content-gate" hidden>
                                               <p id="body"><tt></tt></p>
 							
 <hr>
@@ -79,83 +91,137 @@ dialog::backdrop {
 
 <script type="module">
 import {
-	createClient
+  createClient
 }
 from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
-                     "https://zcjljunhiipjstsxwizp.supabase.co",
-                     "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
-                 );
+  "https://zcjljunhiipjstsxwizp.supabase.co",
+  "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
+);
 
 const id = new URLSearchParams(window.location.search).get("id");
+const gateEl = document.getElementById("content-gate");
+const bodyEl = document.getElementById("body");
 
 function escapeHtml(str) {
-	return String(str).replace(/[&<>"']/g, (m) => ({
-	                                       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-}[m]));
+  return String(str).replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
 }
-	function formatDate(isoString) {
+
+function formatDate(isoString) {
   if (!isoString) return "";
   const d = new Date(isoString);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString();
 }
-													  
+
+function buildDisclosureHtml(codes) {
+  const hasS = codes.includes("S");
+  const hasA = codes.includes("A");
+  const hasB = codes.includes("B");
+  const hasE = codes.includes("E");
+
+  const topics = [];
+  if (hasS) topics.push("Suicide/Self-Harm");
+  if (hasA) topics.push("Alcohol/Drugs");
+  if (hasB) topics.push("Bloody/Graphic Content");
+  if (hasE) topics.push("Heavy Emotional Themes / Abuse");
+
+  if (!topics.length) return "";
+
+  const listItems = topics.map((t) => `<li><tt>${escapeHtml(t)}</tt></li>`).join("\n");
+
+  const helpNotes = [];
+  if (hasS) {
+    helpNotes.push(
+      `<p><tt>If you or someone you know needs support, call or text <strong>988</strong> (or chat at <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">988lifeline.org</a>) for free, confidential help 24/7 in the U.S.</tt></p>`
+    );
+  }
+  if (hasA) {
+    helpNotes.push(
+      `<p><tt>For free, confidential substance use support 24/7 in the U.S., call <strong>1-800-662-4357</strong> (SAMHSA National Helpline) or visit <a href="https://findtreatment.gov/" target="_blank" rel="noopener noreferrer">FindTreatment.gov</a>.</tt></p>`
+    );
+  }
+
+  return `
+    <p><tt><strong>Disclosure:</strong> This article contains topics about:</tt></p>
+    <ul>
+      ${listItems}
+    </ul>
+    <p><tt>Continue reading at your own risk.</tt></p>
+    ${helpNotes.join("\n")}
+    <p>
+      <button type="button" id="proceed-reading-btn"><tt>Proceed</tt></button>
+      <a href="index.html"><button type="button"><tt>Back to NEXUS</tt></button></a>
+    </p>
+  `;
+}
 
 async function loadArticle() {
-	if (!id) {
-		document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
-		return;
-	}
-
-const { data: art, error } = await supabase
-  .from("articles")
-  .select("id, title, author, category, body, created_at, views")
-  .eq("id", id)
-  .single();
-
-
-
-	if (error || !art) {
-		document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
-		return;
-	}
-
-let viewsCount = Number(art.views ?? 0);
-
-const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
-const key = `nexus_view_${art.id}`;
-const lastViewed = Number(localStorage.getItem(key) || 0);
-
-if (Date.now() - lastViewed > COOLDOWN_MS) {
-  localStorage.setItem(key, String(Date.now()));
-  const { error: rpcError } = await supabase.rpc("increment_article_views", {
-    article_id: art.id,
-  });
-  if (!rpcError) {
-    viewsCount += 1;
+  if (!id) {
+    document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
+    return;
   }
+
+  const { data: art, error } = await supabase
+    .from("articles")
+    .select("id, title, author, category, body, created_at, views, content_warnings")
+    .eq("id", id)
+    .single();
+
+  if (error || !art) {
+    document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
+    return;
+  }
+
+  let viewsCount = Number(art.views ?? 0);
+
+  const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+  const key = `nexus_view_${art.id}`;
+  const lastViewed = Number(localStorage.getItem(key) || 0);
+
+  if (Date.now() - lastViewed > COOLDOWN_MS) {
+    localStorage.setItem(key, String(Date.now()));
+    const { error: rpcError } = await supabase.rpc("increment_article_views", {
+      article_id: art.id,
+    });
+    if (!rpcError) {
+      viewsCount += 1;
+    }
+  }
+
+  currentArticleId = art.id;
+
+  document.title = `${art.title} - NEXUS`;
+  document.getElementById("cat-label").textContent = `| Category: ${art.category}`;
+  document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
+  bodyEl.innerHTML = `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
+
+  const codes = String(art.content_warnings || "").toUpperCase();
+  const disclosureHtml = buildDisclosureHtml(codes);
+
+  if (disclosureHtml) {
+    bodyEl.hidden = true;
+    gateEl.innerHTML = disclosureHtml;
+    gateEl.hidden = false;
+
+    document.getElementById("proceed-reading-btn").addEventListener("click", () => {
+      gateEl.hidden = true;
+      bodyEl.hidden = false;
+    });
+  } else {
+    gateEl.hidden = true;
+    bodyEl.hidden = false;
+  }
+
+  const authorName = art.author || "Anonymous";
+  const publishedText = formatDate(art.created_at);
+  document.getElementById("article-footer").innerHTML =
+    `<tt>By <i>${escapeHtml(authorName)}</i>${publishedText ? ` • Published ${escapeHtml(publishedText)}` : ""} • ${viewsCount} ${viewsCount === 1 ? "view" : "views"}</tt>`;
 }
 
-currentArticleId = art.id;
-
-
-	
-	document.title = `${art.title} - NEXUS`;
-document.getElementById("cat-label").textContent = `| Category:
-	        ${art.category}`;
-	document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
-	document.getElementById("body").innerHTML =
-	    `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
-	const authorName = art.author || "Anonymous";
-const publishedText = formatDate(art.created_at);
-document.getElementById("article-footer").innerHTML =
-  `<tt>By <i>${escapeHtml(authorName)}</i>${publishedText ? ` • Published ${escapeHtml(publishedText)}` : ""} • ${viewsCount} ${viewsCount === 1 ? "view" : "views"}</tt>`;
-
-
-}
-
-	let currentArticleId = null;
+let currentArticleId = null;
 
 const reportDialog = document.getElementById("report-dialog");
 const openReportBtn = document.getElementById("open-report-btn");
@@ -204,7 +270,6 @@ reportForm.addEventListener("submit", async (e) => {
     reportDialog.close();
   }, 900);
 });
-
 
 loadArticle();
 </script>
