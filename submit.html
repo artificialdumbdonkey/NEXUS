@@ -61,106 +61,152 @@ dialog::backdrop {
 			                                                                                                                        </form>
 										<dialog id="rules-dialog">
   <form id="rules-confirm-form" method="dialog">
-    <p><tt><strong>Before you publish</strong></tt></p>
-    <p><tt>Check each box to confirm your submission follows NEXUS rules:</tt></p>
+    <p><tt><strong>before you publish!!!</strong></tt></p>
+    <p><tt>you <b>MUST</b> check every one of these boxes!</tt></p>
 
     <p>
       <label>
         <input type="checkbox" id="rule-no-banned" required>
-        <tt>My article does <strong>not</strong> contain spam/stubs, harassment/hate, NSFW/harmful content, or private/personal info.</tt>
+        <tt>my article is <strong>not</strong> SPAM (not the meat) or low-effort,<b>AND</b> does not contain harassment, hate, NSFW, harmful content, or private/personal info!</tt>
       </label>
     </p>
 
     <p>
       <label>
         <input type="checkbox" id="rule-rest" required>
-        <tt>I meet the minimum word count and agree to the rest of the NEXUS rules (including removal if reported/flagged).</tt>
+        <tt>I agree to the rest of the NEXUS rules (including possible removal of my article if reported/flagged).</tt>
       </label>
     </p>
 
     <p id="rules-dialog-status"><tt></tt></p>
 
     <p>
-      <button type="submit" id="confirm-publish-btn"><tt>Agree &amp; Publish</tt></button>
-      <button type="button" id="cancel-publish-btn"><tt>Go back</tt></button>
+      <button type="submit" id="confirm-publish-btn"><tt>Agree &amp; publish!</tt></button>
+      <button type="button" id="cancel-publish-btn"><tt>go back and fix something...</tt></button>
     </p>
   </form>
 </dialog>
 
 
-			                                                                                                                        <script type="module">
-			                                                                                                                                import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const supabase = createClient(
-                     "https://zcjljunhiipjstsxwizp.supabase.co",
-                     "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
-                 );
+  const supabase = createClient(
+    "https://zcjljunhiipjstsxwizp.supabase.co",
+    "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
+  );
 
-const MIN_WORDS = 150;
-const form = document.getElementById("nexus-form");
-const f1 = document.getElementById("f1");
-const authorInput = document.getElementById("author");																																		
-const cat = document.getElementById("cat");
-const f2 = document.getElementById("f2");
-const wordCountEl = document.getElementById("word-count");
-const statusEl = document.getElementById("status-msg");
-const submitBtn = document.getElementById("submit-btn");
+  const MIN_WORDS = 150;
+  const form = document.getElementById("nexus-form");
+  const f1 = document.getElementById("f1");
+  const authorInput = document.getElementById("author");
+  const cat = document.getElementById("cat");
+  const f2 = document.getElementById("f2");
+  const wordCountEl = document.getElementById("word-count");
+  const statusEl = document.getElementById("status-msg");
+  const submitBtn = document.getElementById("submit-btn");
 
-function countWords(text) {
-	const trimmed = text.trim();
-	return trimmed ? trimmed.split(/\s+/).length : 0;
-}
+  const rulesDialog = document.getElementById("rules-dialog");
+  const rulesConfirmForm = document.getElementById("rules-confirm-form");
+  const ruleNoBanned = document.getElementById("rule-no-banned");
+  const ruleRest = document.getElementById("rule-rest");
+  const cancelPublishBtn = document.getElementById("cancel-publish-btn");
+  const confirmPublishBtn = document.getElementById("confirm-publish-btn");
+  const rulesDialogStatus = document.getElementById("rules-dialog-status");
 
-function setStatus(msg, color = "black") {
-	statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
-}
+  let pendingArticlePayload = null;
 
-f2.addEventListener("input", () => {
-wordCountEl.innerHTML = `<tt>Words: ${countWords(f2.value)} (Min: ${MIN_WORDS})</tt>`;
-});
+  function countWords(text) {
+    const trimmed = text.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }
 
-form.addEventListener("submit", async (e) => {
-	e.preventDefault();
+  function setStatus(msg, color = "black") {
+    statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
+  }
 
-	const title = f1.value.trim();
-	const author = authorInput.value.trim() || "Anonymous";
-	const category = cat.value;
-	const body = f2.value.trim();
-	const word_count = countWords(body);
+  f2.addEventListener("input", () => {
+    wordCountEl.innerHTML = `<tt>Words: ${countWords(f2.value)} (Min: ${MIN_WORDS})</tt>`;
+  });
 
-	if (!title || !body) {
-		setStatus("fill out BOTH a title and a story", "red");
-		return;
-	}
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-	if (word_count < MIN_WORDS) {
-		setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
-		return;
-	}
+    const title = f1.value.trim();
+    const author = authorInput.value.trim() || "Anonymous";
+    const category = cat.value;
+    const body = f2.value.trim();
+    const word_count = countWords(body);
 
-	submitBtn.disabled = true;
-	setStatus("publishing to NEXUS...", "black");
+    if (!title || !body) {
+      setStatus("fill out BOTH a title and a story", "red");
+      return;
+    }
 
-	const { data, error } = await supabase
-	                        .from("articles")
-	                        .insert([{ title, author, category, body, word_count }])
-	                        .select("id")
-	                        .single();
+    if (word_count < MIN_WORDS) {
+      setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
+      return;
+    }
 
-	if (error) {
-		setStatus("could not submit article. please check your input and try again!", "red");
-		submitBtn.disabled = false;
-		return;
-	}
+    pendingArticlePayload = { title, author, category, body, word_count };
+    ruleNoBanned.checked = false;
+    ruleRest.checked = false;
+    confirmPublishBtn.disabled = false;
+    rulesDialogStatus.innerHTML = "<tt></tt>";
+    rulesDialog.showModal();
+  });
 
-	form.reset();
-	wordCountEl.innerHTML = `<tt>Words: 0 (Min: ${MIN_WORDS})</tt>`;
-	setStatus(
-	    `published! <a href="article.html?id=${encodeURIComponent(data.id)}">view your article</a> or <a href="index.html">return to NEXUS</a>.`,
-	    "green"
-	);
-	submitBtn.disabled = false;
-});
+  cancelPublishBtn.addEventListener("click", () => {
+    pendingArticlePayload = null;
+    rulesDialog.close();
+  });
+
+  rulesDialog.addEventListener("click", (e) => {
+    if (e.target === rulesDialog) {
+      pendingArticlePayload = null;
+      rulesDialog.close();
+    }
+  });
+
+  rulesConfirmForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!pendingArticlePayload) return;
+
+    if (!ruleNoBanned.checked || !ruleRest.checked) {
+      rulesDialogStatus.innerHTML = "<tt>please check all boxes first!</tt>";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    confirmPublishBtn.disabled = true;
+    rulesDialogStatus.innerHTML = "<tt>Publishing...</tt>";
+    setStatus("publishing to NEXUS...", "black");
+
+    const { data, error } = await supabase
+      .from("articles")
+      .insert([pendingArticlePayload])
+      .select("id")
+      .single();
+
+    if (error) {
+      confirmPublishBtn.disabled = false;
+      submitBtn.disabled = false;
+      rulesDialogStatus.innerHTML = `<tt>Could not publish: ${error.message}</tt>`;
+      setStatus("could not submit article. please check your input and try again!", "red");
+      return;
+    }
+
+    pendingArticlePayload = null;
+    rulesDialog.close();
+    form.reset();
+    wordCountEl.innerHTML = `<tt>Words: 0 (Min: ${MIN_WORDS})</tt>`;
+    setStatus(
+      `published! <a href="article.html?id=${encodeURIComponent(data.id)}">view your article</a> or <a href="index.html">return to NEXUS</a>.`,
+      "green"
+    );
+    submitBtn.disabled = false;
+  });
 </script>
+
 </body>
 </html>
