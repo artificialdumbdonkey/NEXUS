@@ -4,6 +4,22 @@
            <meta charset="UTF-8">
                          <meta name="viewport" content="width=device-width, initial-scale=1.0">
                                     <title>Submit to NEXUS</title>
+
+			   <style>
+				   dialog {
+  max-width: 46ch;
+  width: calc(100% - 2rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+			   </style>
                                     </head>
                                     <body>
                                     <p><tt><a href="index.html"><button type="button">&lt;
@@ -43,6 +59,34 @@
 		                                                                                                        <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
 			                                                                                                                <button id="submit-btn" type="submit">Submit Article</button>
 			                                                                                                                        </form>
+										<dialog id="rules-dialog">
+  <form id="rules-confirm-form" method="dialog">
+    <p><tt><strong>Before you publish</strong></tt></p>
+    <p><tt>Check each box to confirm your submission follows NEXUS rules:</tt></p>
+
+    <p>
+      <label>
+        <input type="checkbox" id="rule-no-banned" required>
+        <tt>My article does <strong>not</strong> contain spam/stubs, harassment/hate, NSFW/harmful content, or private/personal info.</tt>
+      </label>
+    </p>
+
+    <p>
+      <label>
+        <input type="checkbox" id="rule-rest" required>
+        <tt>I meet the minimum word count and agree to the rest of the NEXUS rules (including removal if reported/flagged).</tt>
+      </label>
+    </p>
+
+    <p id="rules-dialog-status"><tt></tt></p>
+
+    <p>
+      <button type="submit" id="confirm-publish-btn"><tt>Agree &amp; Publish</tt></button>
+      <button type="button" id="cancel-publish-btn"><tt>Go back</tt></button>
+    </p>
+  </form>
+</dialog>
+
 
 			                                                                                                                        <script type="module">
 			                                                                                                                                import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
