@@ -123,10 +123,10 @@ function buildDisclosureHtml(codes) {
   const hasE = codes.includes("E");
 
   const topics = [];
-  if (hasS) topics.push("Suicide/Self-Harm");
-  if (hasA) topics.push("Alcohol/Drugs");
-  if (hasB) topics.push("Bloody/Graphic Content");
-  if (hasE) topics.push("Heavy Emotional Themes / Abuse");
+  if (hasS) topics.push("Suicide or Self-Harm");
+  if (hasA) topics.push("Alcohol or Drugs");
+  if (hasB) topics.push("Bloody or Graphic Content");
+  if (hasE) topics.push("Heavy Emotional Themes or Abuse");
 
   if (!topics.length) return "";
 
@@ -145,7 +145,7 @@ function buildDisclosureHtml(codes) {
   }
 
   return `
-    <p><tt><strong>Disclosure:</strong> This article contains topics about:</tt></p>
+    <p><tt><strong>Disclosure:</strong> This article may contain topics about:</tt></p>
     <ul>
       ${listItems}
     </ul>
