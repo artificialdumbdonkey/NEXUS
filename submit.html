@@ -68,16 +68,20 @@ dialog::backdrop {
     <p>
       <label>
         <input type="checkbox" id="warn-s" value="S">
-        <tt>Suicide/Self-Harm</tt>
+        <tt>Suicide or Self-Harm</tt>
       </label><br>
       <label>
         <input type="checkbox" id="warn-a" value="A">
-        <tt>Alcohol/Drugs</tt>
+        <tt>Alcohol or Drugs</tt>
       </label><br>
       <label>
         <input type="checkbox" id="warn-b" value="B">
-        <tt>Bloody/Graphic Content</tt>
+        <tt>Bloody or Graphic Content</tt>
       </label>
+		<label>
+  <input type="checkbox" id="warn-e" value="E">
+  <tt>Heavy Emotional Themes, Trauma, or Abuse</tt>
+</label>
     </p>
 
     <p><tt>If your story encourages or glorifies suicide/self-harm or the consumption of alcohol/drugs, <b>PLEASE do not</b> publish it on NEXUS.</tt></p>
@@ -145,6 +149,7 @@ dialog::backdrop {
   const warnS = document.getElementById("warn-s");
   const warnA = document.getElementById("warn-a");
   const warnB = document.getElementById("warn-b");
+   const warnE = document.getElementById("warn-e");
   const warningsDialogStatus = document.getElementById("warnings-dialog-status");
   const backToWarningsBtn = document.getElementById("back-to-warnings-btn");
   const cancelWarningsBtn = document.getElementById("cancel-warnings-btn");
@@ -168,13 +173,14 @@ dialog::backdrop {
     statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
   }
 
-  function getSelectedWarnings() {
-    let codes = "";
-    if (warnS.checked) codes += "S";
-    if (warnA.checked) codes += "A";
-    if (warnB.checked) codes += "B";
-    return codes;
-  }
+function getSelectedWarnings() {
+  let codes = "";
+  if (warnS.checked) codes += "S";
+  if (warnA.checked) codes += "A";
+  if (warnB.checked) codes += "B";
+  if (warnE.checked) codes += "E";
+  return codes;
+}
 
   function clearPendingPublish() {
     pendingArticlePayload = null;
@@ -209,6 +215,7 @@ dialog::backdrop {
     warnS.checked = false;
     warnA.checked = false;
     warnB.checked = false;
+	  warnE.checked = false;
     warningsDialogStatus.innerHTML = "<tt></tt>";
     ruleNoBanned.checked = false;
     ruleRest.checked = false;
