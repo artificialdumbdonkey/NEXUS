@@ -63,7 +63,7 @@ dialog::backdrop {
 <dialog id="warnings-dialog">
   <form id="warnings-confirm-form" method="dialog">
     <p><tt><strong>content disclosures (step 1 of 2)</strong></tt></p>
-    <p><tt>Does your story about fictional characters include any of the following (even as implications)? Please check all boxes that apply. If you do not tag your story properly, it may be taken down!</tt></p>
+    <p><tt>Does your story about fictional characters include any of the following (even as implications)? Please check all boxes that apply. If you do not tag your story properly, it may be taken down! If you are unsure whether or not to check a box, check it.</tt></p>
 
     <p>
       <label>
@@ -77,10 +77,30 @@ dialog::backdrop {
       <label>
         <input type="checkbox" id="warn-b" value="B">
         <tt>Bloody or Graphic Content</tt>
-      </label>
-		<label>
+      </label><br>
+<label>
   <input type="checkbox" id="warn-e" value="E">
   <tt>Heavy Emotional Themes, Trauma, or Abuse</tt>
+</label>
+			
+<button type="button" id="help-toggle">?</button>
+<div id="help-box" style="display: none;">
+  <tt><strong>Heavy emotional themes</strong> covers intense grief, heartbreak, isolation, manipulation, distress, etc.<br></tt>
+  <tt><strong>Trauma or abuse</strong> covers emotional, physical, or psychological harm, or a lasting aftermath.</tt>
+Light-hearted or comedic conflict; everyday or mild moods and challenges; normal disagreements and friction; bittersweet moments; or suspense do not constitute as "heavy emotional themes" 
+  
+</div>
+
+<script>
+  const btn = document.getElementById('help-toggle');
+  const box = document.getElementById('help-box');
+
+  btn.addEventListener('click', () => {
+    const isHidden = box.style.display === 'none';
+    box.style.display = isHidden ? 'block' : 'none';
+  });
+</script>
+
 </label>
     </p>
 
