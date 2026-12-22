@@ -20,6 +20,19 @@
     font-size: 0.92rem;
     color: #555;
   }
+				   dialog {
+  max-width: 42ch;
+  width: calc(100% - 2rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
 </style>
 
            </head>
@@ -28,14 +41,43 @@
 - Back to NEXUS</button></a> <span id="cat-label"></span></tt></p>
                                       <h1 id="title"><tt>Loading...</tt></h1>
                                               <p id="body"><tt></tt></p>
-											  <hr>
-											  <footer>
-                                                     <p id="article-footer"><tt></tt></p>
-											  </footer>
+							
+<hr>
+<footer>
+  <p id="article-footer"><tt></tt></p>
+  <p><tt><button type="button" id="open-report-btn">Report article</button></tt></p>
+</footer>
+
+<dialog id="report-dialog">
+  <form id="report-form" method="dialog">
+    <p><tt><strong>Report this article</strong></tt></p>
+    <p>
+      <label for="report-reason"><tt>Reason:</tt></label><br>
+      <select id="report-reason" required>
+        <option value="Spam or low-effort / stub">Spam or low-effort / stub</option>
+        <option value="Harassment or hate">Harassment or hate</option>
+        <option value="NSFW or inappropriate">NSFW or inappropriate</option>
+        <option value="Plagiarism or copyright">Plagiarism or copyright</option>
+        <option value="Other">Other</option>
+      </select>
+    </p>
+    <p>
+      <label for="report-details"><tt>Details (optional):</tt></label><br>
+      <textarea id="report-details" rows="3" cols="36" maxlength="1000" placeholder="Anything specific to check?"></textarea>
+    </p>
+    <p id="report-status"><tt></tt></p>
+    <p>
+      <button type="submit" id="submit-report-btn"><tt>Send report</tt></button>
+      <button type="button" id="cancel-report-btn"><tt>Cancel</tt></button>
+    </p>
+  </form>
+</dialog>
+
+											
 
 
-                                                      <script type="module">
-                                                              import {
+<script type="module">
+import {
 	createClient
 }
 from "https://esm.sh/@supabase/supabase-js@2";
@@ -94,6 +136,7 @@ if (Date.now() - lastViewed > COOLDOWN_MS) {
   }
 }
 
+currentArticleId = art.id;
 
 
 	
@@ -110,6 +153,57 @@ document.getElementById("article-footer").innerHTML =
 
 
 }
+
+	let currentArticleId = null;
+
+const reportDialog = document.getElementById("report-dialog");
+const openReportBtn = document.getElementById("open-report-btn");
+const cancelReportBtn = document.getElementById("cancel-report-btn");
+const reportForm = document.getElementById("report-form");
+const reportReason = document.getElementById("report-reason");
+const reportDetails = document.getElementById("report-details");
+const reportStatus = document.getElementById("report-status");
+const submitReportBtn = document.getElementById("submit-report-btn");
+
+openReportBtn.addEventListener("click", () => {
+  if (!currentArticleId) return;
+  reportStatus.innerHTML = "<tt></tt>";
+  reportDetails.value = "";
+  submitReportBtn.disabled = false;
+  reportDialog.showModal();
+});
+
+cancelReportBtn.addEventListener("click", () => {
+  reportDialog.close();
+});
+
+reportForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!currentArticleId) return;
+
+  submitReportBtn.disabled = true;
+  reportStatus.innerHTML = "<tt>Sending...</tt>";
+
+  const { error: reportError } = await supabase
+    .from("article_reports")
+    .insert({
+      article_id: currentArticleId,
+      reason: reportReason.value,
+      details: reportDetails.value.trim() || null,
+    });
+
+  if (reportError) {
+    submitReportBtn.disabled = false;
+    reportStatus.innerHTML = `<tt>could not send report: ${escapeHtml(reportError.message)}</tt>`;
+    return;
+  }
+
+  reportStatus.innerHTML = "<tt>report sent! hanks... unless you're trolling.</tt>";
+  setTimeout(() => {
+    reportDialog.close();
+  }, 900);
+});
+
 
 loadArticle();
 </script>
