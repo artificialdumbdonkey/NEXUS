@@ -59,15 +59,48 @@ dialog::backdrop {
 		                                                                                                        <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
 			                                                                                                                <button id="submit-btn" type="submit">Submit Article</button>
 			                                                                                                                        </form>
-										<dialog id="rules-dialog">
+<!-- NEW: content warning-->
+<dialog id="warnings-dialog">
+  <form id="warnings-confirm-form" method="dialog">
+    <p><tt><strong>content disclosures (step 1 of 2)</strong></tt></p>
+    <p><tt>Does your story about fictional characters include any of the following (even as implications)? Please check all boxes that apply. If you do not tag your story properly, it may be taken down!</tt></p>
+
+    <p>
+      <label>
+        <input type="checkbox" id="warn-s" value="S">
+        <tt>Suicide/Self-Harm</tt>
+      </label><br>
+      <label>
+        <input type="checkbox" id="warn-a" value="A">
+        <tt>Alcohol/Drugs</tt>
+      </label><br>
+      <label>
+        <input type="checkbox" id="warn-b" value="B">
+        <tt>Bloody/Graphic Content</tt>
+      </label>
+    </p>
+
+    <p><tt>If your story encourages or glorifies suicide/self-harm or the consumption of alcohol/drugs, <b>PLEASE do not</b> publish it on NEXUS.</tt></p>
+
+    <p id="warnings-dialog-status"><tt></tt></p>
+
+    <p>
+      <button type="submit" id="next-rules-btn"><tt>Continue to rules</tt></button>
+      <button type="button" id="cancel-warnings-btn"><tt>go back and fix something...</tt></button>
+    </p>
+  </form>
+</dialog>
+
+<!--final publishing! -->
+<dialog id="rules-dialog">
   <form id="rules-confirm-form" method="dialog">
-    <p><tt><strong>before you publish!!!</strong></tt></p>
+    <p><tt><strong>before you publish!!! (step 2 of 2)</strong></tt></p>
     <p><tt>you <b>MUST</b> check every one of these boxes!</tt></p>
 
     <p>
       <label>
         <input type="checkbox" id="rule-no-banned" required>
-        <tt>my article is <strong>not</strong> SPAM (not the meat) or low-effort,<b>AND</b> does not contain harassment, hate, NSFW, harmful content, or private/personal info!</tt>
+        <tt>my article is <strong>not</strong> SPAM (not the meat) or low-effort, <b>AND</b> does not contain harassment, hate, NSFW, harmful content, or private/personal info!</tt>
       </label>
     </p>
 
@@ -82,7 +115,8 @@ dialog::backdrop {
 
     <p>
       <button type="submit" id="confirm-publish-btn"><tt>Agree &amp; publish!</tt></button>
-      <button type="button" id="cancel-publish-btn"><tt>go back and fix something...</tt></button>
+      <button type="button" id="back-to-warnings-btn"><tt>Back</tt></button>
+      <button type="button" id="cancel-publish-btn"><tt>Cancel</tt></button>
     </p>
   </form>
 </dialog>
@@ -106,6 +140,15 @@ dialog::backdrop {
   const statusEl = document.getElementById("status-msg");
   const submitBtn = document.getElementById("submit-btn");
 
+  const warningsDialog = document.getElementById("warnings-dialog");
+  const warningsConfirmForm = document.getElementById("warnings-confirm-form");
+  const warnS = document.getElementById("warn-s");
+  const warnA = document.getElementById("warn-a");
+  const warnB = document.getElementById("warn-b");
+  const warningsDialogStatus = document.getElementById("warnings-dialog-status");
+  const backToWarningsBtn = document.getElementById("back-to-warnings-btn");
+  const cancelWarningsBtn = document.getElementById("cancel-warnings-btn");
+
   const rulesDialog = document.getElementById("rules-dialog");
   const rulesConfirmForm = document.getElementById("rules-confirm-form");
   const ruleNoBanned = document.getElementById("rule-no-banned");
@@ -123,6 +166,20 @@ dialog::backdrop {
 
   function setStatus(msg, color = "black") {
     statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
+  }
+
+  function getSelectedWarnings() {
+    let codes = "";
+    if (warnS.checked) codes += "S";
+    if (warnA.checked) codes += "A";
+    if (warnB.checked) codes += "B";
+    return codes;
+  }
+
+  function clearPendingPublish() {
+    pendingArticlePayload = null;
+    rulesDialog.close();
+    warningsDialog.close();
   }
 
   f2.addEventListener("input", () => {
@@ -149,23 +206,40 @@ dialog::backdrop {
     }
 
     pendingArticlePayload = { title, author, category, body, word_count };
+    warnS.checked = false;
+    warnA.checked = false;
+    warnB.checked = false;
+    warningsDialogStatus.innerHTML = "<tt></tt>";
     ruleNoBanned.checked = false;
     ruleRest.checked = false;
     confirmPublishBtn.disabled = false;
     rulesDialogStatus.innerHTML = "<tt></tt>";
+    warningsDialog.showModal();
+  });
+
+  cancelWarningsBtn.addEventListener("click", clearPendingPublish);
+  cancelPublishBtn.addEventListener("click", clearPendingPublish);
+
+  rulesDialog.addEventListener("click", (e) => {
+    if (e.target === rulesDialog) clearPendingPublish();
+  });
+
+  warningsDialog.addEventListener("click", (e) => {
+    if (e.target === warningsDialog) clearPendingPublish();
+  });
+
+  warningsConfirmForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!pendingArticlePayload) return;
+
+    warningsDialog.close();
+    rulesDialogStatus.innerHTML = "<tt></tt>";
     rulesDialog.showModal();
   });
 
-  cancelPublishBtn.addEventListener("click", () => {
-    pendingArticlePayload = null;
+  backToWarningsBtn.addEventListener("click", () => {
     rulesDialog.close();
-  });
-
-  rulesDialog.addEventListener("click", (e) => {
-    if (e.target === rulesDialog) {
-      pendingArticlePayload = null;
-      rulesDialog.close();
-    }
+    warningsDialog.showModal();
   });
 
   rulesConfirmForm.addEventListener("submit", async (e) => {
@@ -177,16 +251,24 @@ dialog::backdrop {
       return;
     }
 
+    const finalPayload = {
+      ...pendingArticlePayload,
+      content_warnings: getSelectedWarnings(),
+    };
+
     submitBtn.disabled = true;
     confirmPublishBtn.disabled = true;
+    backToWarningsBtn.disabled = true;
     rulesDialogStatus.innerHTML = "<tt>Publishing...</tt>";
     setStatus("publishing to NEXUS...", "black");
 
     const { data, error } = await supabase
       .from("articles")
-      .insert([pendingArticlePayload])
+      .insert([finalPayload])
       .select("id")
       .single();
+
+    backToWarningsBtn.disabled = false;
 
     if (error) {
       confirmPublishBtn.disabled = false;
