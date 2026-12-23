@@ -49,8 +49,7 @@ dialog::backdrop {
 	</div>
                                     <body>
 		
-                                    <p><tt><a href="index.html"><button type="button">&lt;
-- Back to NEXUS</button></a> <span id="cat-label"></span></tt></p>
+<p><tt><a href="index.html"><button type="button">&lt;- Back to NEXUS</button></a> <span id="cat-label"></span> <span id="word-count-label"></span></tt></p>
                                       <h1 id="title"><tt>Loading...</tt></h1>
 																			<div id="content-gate" hidden></div>
                                               <p id="body"><tt></tt></p>
@@ -167,7 +166,7 @@ async function loadArticle() {
 
   const { data: art, error } = await supabase
     .from("articles")
-    .select("id, title, author, category, body, created_at, views, content_warnings")
+    .select("id, title, author, category, body, word_count, created_at, views, content_warnings")
     .eq("id", id)
     .single();
 
@@ -197,6 +196,7 @@ async function loadArticle() {
   document.title = `${art.title} - NEXUS`;
   document.getElementById("cat-label").textContent = `| Category: ${art.category}`;
   document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
+  document.getElementById("word-count-label").textContent = art.word_count != null ? `| Word count: ${art.word_count}` : "";
   bodyEl.innerHTML = `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
 
   const codes = String(art.content_warnings || "").toUpperCase();
