@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - NEXUS</title>
+  <link rel="icon" type="image/png" href="NEXUSlogo.png">
+</head>
+<body>
+  <p><tt><a href="index.html"><button type="button">&lt;- Back to NEXUS</button></a></tt></p>
+  <h1><tt>SEND FEEDBACK TO NEXUS</tt></h1>
+
+  <p id="status-msg"><tt></tt></p>
+
+  <form id="feedback-form">
+    <div>
+      <label for="stars-input"><tt>Star rating (1 to 5): </tt></label>
+      <input id="stars-input" name="stars" type="number" min="1" max="5" step="1" placeholder="5" required>
+    </div>
+    <br>
+    <div>
+      <label for="comments-input"><tt>Comments:</tt></label><br>
+      <textarea id="comments-input" name="comments" rows="6" cols="50" placeholder="are you secretly collecting my data? &#10;> nope. check out our privacy policy in the footer!" required></textarea>
+    </div>
+    <br>
+    <button id="submit-btn" type="submit"><tt>Submit Feedback</tt></button>
+  </form>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const supabase = createClient(
+      "https://zcjljunhiipjstsxwizp.supabase.co",
+      "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
+    );
+
+    const form = document.getElementById("feedback-form");
+    const starsInput = document.getElementById("stars-input");
+    const commentsInput = document.getElementById("comments-input");
+    const statusEl = document.getElementById("status-msg");
+    const submitBtn = document.getElementById("submit-btn");
+
+    function setStatus(msg, color = "black") {
+      statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const stars = Number(starsInput.value);
+      const comments = commentsInput.value.trim();
+
+      if (!Number.isInteger(stars) || stars < 1 || stars > 5 || !comments) {
+        setStatus("please enter a whole star rating from 1 to 5 and a comment.", "red");
+        return;
+      }
+
+      const rating = `${stars}: ${comments}`;
+
+      submitBtn.disabled = true;
+      setStatus("sending feedback...", "black");
+
+      const { error } = await supabase
+        .from("feedback")
+        .insert([{ rating }]);
+
+      submitBtn.disabled = false;
+
+      if (error) {
+        setStatus(`could not send feedback: ${error.message}`, "red");
+        return;
+      }
+
+      form.reset();
+      setStatus("feedback sent! hank you so much for helping us improve NEXUS", "green");
+    });
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3653e051f4164f6c8fa1eca1dc04b1dc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
