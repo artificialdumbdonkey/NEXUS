@@ -158,6 +158,18 @@ function buildDisclosureHtml(codes) {
   `;
 }
 
+	function buildSummaryHtml(summaryText) {
+  const safeSummary = escapeHtml(summaryText || "No summary provided.").replace(/\n/g, "<br>\n");
+  return `
+    <p><tt><strong>Summary:</strong></tt></p>
+    <p><tt>${safeSummary}</tt></p>
+    <p>
+      <button type="button" id="proceed-summary-btn"><tt>Proceed</tt></button>
+      <a href="index.html"><button type="button"><tt>Back to NEXUS</tt></button></a>
+    </p>
+  `;
+}
+
 async function loadArticle() {
   if (!id) {
     document.getElementById("title").innerHTML = "<tt>Article not found</tt>";
@@ -166,7 +178,7 @@ async function loadArticle() {
 
   const { data: art, error } = await supabase
     .from("articles")
-    .select("id, title, author, category, body, word_count, created_at, views, content_warnings")
+    .select("id, title, author, category, summary, body, word_count, created_at, views, content_warnings")
     .eq("id", id)
     .single();
 
@@ -199,22 +211,29 @@ async function loadArticle() {
   document.getElementById("word-count-label").textContent = art.word_count != null ? `| Word count: ${art.word_count}` : "";
   bodyEl.innerHTML = `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
 
-  const codes = String(art.content_warnings || "").toUpperCase();
-  const disclosureHtml = buildDisclosureHtml(codes);
+bodyEl.hidden = true;
 
+const codes = String(art.content_warnings || "").toUpperCase();
+const disclosureHtml = buildDisclosureHtml(codes);
+
+function openArticleBody() {
+  gateEl.hidden = true;
+  bodyEl.hidden = false;
+}
+
+function openWarningsOrBody() {
   if (disclosureHtml) {
-    bodyEl.hidden = true;
     gateEl.innerHTML = disclosureHtml;
     gateEl.hidden = false;
-
-    document.getElementById("proceed-reading-btn").addEventListener("click", () => {
-      gateEl.hidden = true;
-      bodyEl.hidden = false;
-    });
+    document.getElementById("proceed-reading-btn").addEventListener("click", openArticleBody);
   } else {
-    gateEl.hidden = true;
-    bodyEl.hidden = false;
+    openArticleBody();
   }
+}
+
+gateEl.innerHTML = buildSummaryHtml(art.summary);
+gateEl.hidden = false;
+document.getElementById("proceed-summary-btn").addEventListener("click", openWarningsOrBody);
 
   const authorName = art.author || "Anonymous";
   const publishedText = formatDate(art.created_at);
