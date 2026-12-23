@@ -55,7 +55,7 @@ dialog::backdrop {
 	                                                                                        </select>
 											<div id="fanfic-fields" hidden>
   <br>
-  <label for="fanfic-medium"><tt>(You don't have to write it into the article yourself, we will handle it for you!) Fanfic source type: </tt></label>
+  <label for="fanfic-medium"><tt>(You don't have to write the basic fanfic info into the article yourself, we will handle it for you!) Fanfic source type: </tt></label>
   <select id="fanfic-medium" name="fanfic_medium">
     <option value="Book">Book</option>
     <option value="Anime">Anime</option>
@@ -72,6 +72,11 @@ dialog::backdrop {
 </div>
 	                                                                                        </div>
 	                                                                                        <br>
+			   																					<div>
+	                                                                                        <label for="summ1"><tt>basic summary of story</tt></label><br>
+		                                                                                                <textarea id="summ1" name="summ" rows="12" cols="50" placeholder="An inspiring speech by Abraham Lincoln given during the Civil War..." required></textarea>
+		                                                                                                        </div>
+			  																							<br>
 	                                                                                        <div>
 	                                                                                        <label for="f2"><tt>article contents here</tt></label><br>
 		                                                                                                <textarea id="f2" name="story" rows="12" cols="50" placeholder="Four score and seven years ago..." required></textarea>
@@ -182,6 +187,7 @@ Light-hearted or comedic conflict; everyday or mild moods and challenges; normal
   const f1 = document.getElementById("f1");
   const authorInput = document.getElementById("author");
   const cat = document.getElementById("cat");
+	const summInput = document.getElementById("summ1");
   const f2 = document.getElementById("f2");
   const wordCountEl = document.getElementById("word-count");
   const statusEl = document.getElementById("status-msg");
@@ -204,6 +210,7 @@ Light-hearted or comedic conflict; everyday or mild moods and challenges; normal
   const cancelPublishBtn = document.getElementById("cancel-publish-btn");
   const confirmPublishBtn = document.getElementById("confirm-publish-btn");
   const rulesDialogStatus = document.getElementById("rules-dialog-status");
+	
 
 	const fanficFields = document.getElementById("fanfic-fields");
 const fanficMedium = document.getElementById("fanfic-medium");
@@ -256,12 +263,13 @@ function getSelectedWarnings() {
     const title = f1.value.trim();
     const author = authorInput.value.trim() || "Anonymous";
     const category = cat.value;
+	const summary = summInput.value.trim();
 
 
 let body = f2.value.trim();
 
-if (!title || !body) {
-  setStatus("fill out BOTH a title and a story", "red");
+if (!title || !summary || !body) {
+  setStatus("fill out a title, summary, and story", "red");
   return;
 }
 
@@ -293,7 +301,7 @@ if (!captchaToken) {
   return;
 }
 
-    pendingArticlePayload = { title, author, category, body, word_count };
+pendingArticlePayload = { title, author, category, summary, body, word_count };
     warnS.checked = false;
     warnA.checked = false;
     warnB.checked = false;
