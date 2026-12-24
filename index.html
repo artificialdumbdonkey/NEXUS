@@ -114,15 +114,21 @@ try {
 function makeSummary(article, maxLen = 220) {
   const hasExplicitSummary = article.summary != null && String(article.summary).trim() !== "";
   const raw = hasExplicitSummary ? article.summary : article.body || "";
-  const clean = String(raw).replace(/\s+/g, " ").trim();
-  if (!clean) return "";
-  if (hasExplicitSummary && clean.length <= 400) return clean;
-  if (clean.length <= maxLen) return clean;
-  const cut = clean.slice(0, maxLen);
-  const lastSpace = cut.lastIndexOf(" ");
-  return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}...`;
-}
 
+  const normalized = String(raw)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  if (!normalized) return "";
+  if (hasExplicitSummary && normalized.length <= 400) return normalized;
+  if (normalized.length <= maxLen) return normalized;
+
+  const cut = normalized.slice(0, maxLen);
+  const lastBreakOrSpace = Math.max(cut.lastIndexOf("\n"), cut.lastIndexOf(" "));
+  return `${(lastBreakOrSpace > 40 ? cut.slice(0, lastBreakOrSpace) : cut).trim()}...`;
+}
 // Inside your try block, after fetching `articles` with `summary` in `.select(...)`:
 const feat = articles.find((a) => a.is_featured) || articles[0];
 const featSummary = makeSummary(feat);
