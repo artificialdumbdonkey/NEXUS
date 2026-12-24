@@ -99,7 +99,7 @@ import {
   createClient
 }
 from "https://esm.sh/@supabase/supabase-js@2";
-
+import DOMPurify from "https://esm.sh/dompurify@3";
 const supabase = createClient(
   "https://zcjljunhiipjstsxwizp.supabase.co",
   "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
@@ -119,6 +119,13 @@ function formatDate(isoString) {
   if (!isoString) return "";
   const d = new Date(isoString);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString();
+}
+
+	function sanitizeStoryHtml(rawHtml) {
+  return DOMPurify.sanitize(String(rawHtml || ""), {
+    ALLOWED_TAGS: ["p", "br", "b", "strong", "i", "em", "u", "blockquote", "hr", "div", "span"],
+    ALLOWED_ATTR: [],
+  });
 }
 
 function buildDisclosureHtml(codes) {
@@ -209,12 +216,13 @@ async function loadArticle() {
   }
 
   currentArticleId = art.id;
-
+	
   document.title = `${art.title} - NEXUS`;
   document.getElementById("cat-label").textContent = `| Category: ${art.category}`;
   document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
   document.getElementById("word-count-label").textContent = art.word_count != null ? `| Word count: ${art.word_count}` : "";
-  bodyEl.innerHTML = `<tt>${escapeHtml(art.body).replace(/\n/g, "<br>\n")}</tt>`;
+  bodyEl.innerHTML = `<tt>${sanitizeStoryHtml(art.body)}</tt>`;
+
 
 bodyEl.hidden = true;
 
