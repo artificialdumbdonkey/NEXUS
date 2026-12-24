@@ -24,6 +24,12 @@ dialog::backdrop {
 footer a:visited {
   color: #0000EE;
 }
+				   [contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #757575;
+  pointer-events: none;
+}
+
 
 
 			   </style>
@@ -83,10 +89,27 @@ footer a:visited {
 		                                                                                                <textarea id="summ1" name="summ" rows="12" cols="50" placeholder="An inspiring speech by Abraham Lincoln given during the Civil War..." required></textarea>
 		                                                                                                        </div>
 			  																							<br>
-	                                                                                        <div>
-	                                                                                        <label for="f2"><tt>article contents here</tt></label><br>
-		                                                                                                <textarea id="f2" name="story" rows="12" cols="50" placeholder="Four score and seven years ago..." required></textarea>
-		                                                                                                        </div>
+	                                  <div>
+  <label for="f2"><tt>article contents here</tt></label><br>
+
+  <!-- edit bar -->
+  <div id="editor-toolbar" style="margin-bottom: 4px;">
+    <button type="button" data-cmd="bold"><tt><b>B</b></tt></button>
+    <button type="button" data-cmd="italic"><tt><i>I</i></tt></button>
+    <button type="button" data-cmd="underline"><tt><u>U</u></tt></button>
+  </div>
+
+  <!-- rtf? -->
+  <div
+    id="f2"
+    role="textbox"
+    aria-multiline="true"
+    contenteditable="true"
+    data-placeholder="Four score and seven years ago..."
+    style="width: 50ch; min-height: 15em; padding: 6px; border: 1px solid #767676; font-family: monospace; white-space: pre-wrap; overflow-y: auto;"
+  ></div>
+</div>
+
 		                                                                                                        <br>
 		                                                                                                        <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
 			  <div class="cf-turnstile" data-sitekey="0x4AAAAAAG9I2BHMMh2y-hzw"></div>
@@ -228,7 +251,37 @@ Light-hearted or comedic conflict; everyday or mild moods and challenges; normal
 const fanficMedium = document.getElementById("fanfic-medium");
 const fanficMediumOther = document.getElementById("fanfic-medium-other");
 const fanficSourceTitle = document.getElementById("fanfic-source-title");
+function getPlainStoryText() {
+  return (f2.innerText || "").replace(/\u00a0/g, " ").trim();
+}
 
+function getFormattedStoryHtml() {
+  return (f2.innerHTML || "").trim();
+}
+
+function hasStoryContent() {
+  return getPlainStoryText().length > 0 || /<(hr|blockquote)\b/i.test(f2.innerHTML);
+}
+
+function updateWordCount() {
+  const words = countWords(getPlainStoryText());
+  wordCountEl.innerHTML = `<tt>Words: ${words} (Min: ${MIN_WORDS})</tt>`;
+  return words;
+}
+
+document.querySelectorAll("#editor-toolbar button[data-cmd]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.execCommand(btn.dataset.cmd, false, null);
+    f2.focus();
+    updateWordCount();
+  });
+});
+
+// Replace existing `f2.addEventListener("input", ...)` with:
+f2.addEventListener("input", updateWordCount);
+
+
+	
 function syncFanficInputs() {
   const isFanfic = cat.value === "FANFIC";
   fanficFields.hidden = !isFanfic;
@@ -265,9 +318,7 @@ function getSelectedWarnings() {
     warningsDialog.close();
   }
 
-  f2.addEventListener("input", () => {
-    wordCountEl.innerHTML = `<tt>Words: ${countWords(f2.value)} (Min: ${MIN_WORDS})</tt>`;
-  });
+
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -278,9 +329,10 @@ function getSelectedWarnings() {
 	const summary = summInput.value.trim();
 
 
-let body = f2.value.trim();
+const plainBody = getPlainStoryText();
+let body = getFormattedStoryHtml();
 
-if (!title || !summary || !body) {
+if (!title || !summary || !hasStoryContent()) {
   setStatus("fill out a title, summary, and story", "red");
   return;
 }
@@ -297,21 +349,17 @@ if (category === "FANFIC") {
     return;
   }
 
-  const fanficHeader = `[Fanfic | ${mediumLabel}: ${sourceTitle}]`;
-  body = `${fanficHeader}\n\n${body}`;
+  const fanficHeader = `<p>[Fanfic | ${mediumLabel}: ${sourceTitle}]</p>`;
+  body = `${fanficHeader}\n${body}`;
 }
 
-const word_count = countWords(body);
+const word_count = countWords(plainBody);
 
 if (word_count < MIN_WORDS) {
   setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
   return;
 }
-	  const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
-if (!captchaToken) {
-  setStatus("please wait for the security check above the submit button to finish!", "red");
-  return;
-}
+
 
 pendingArticlePayload = { title, author, category, summary, body, word_count };
     warnS.checked = false;
@@ -412,6 +460,8 @@ pendingArticlePayload = { title, author, category, summary, body, word_count };
     pendingArticlePayload = null;
     rulesDialog.close();
     form.reset();
+f2.innerHTML = "";
+updateWordCount();
 
     fanficMediumOther.value = "";
     fanficSourceTitle.value = "";
