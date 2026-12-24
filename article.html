@@ -19,9 +19,10 @@ footer a:visited {
     line-height: 1.65;
     color: #1a1a1a;
   }
-  #body {
-    font-size: 1.05rem;
-  }
+#body {
+  font-size: 1.05rem;
+  white-space: pre-line;
+}
   footer {
     font-size: 0.92rem;
     color: #555;
@@ -44,6 +45,7 @@ dialog::backdrop {
   margin: 1.25rem 0;
   background: #fafafa;
 }
+				   
 
 </style>
 
@@ -51,7 +53,7 @@ dialog::backdrop {
 
 
 		
-	</div>
+
                                     <body>
 		
 <p><tt><a href="index.html"><button type="button">&lt;- Back to NEXUS</button></a> <span id="cat-label"></span> <span id="word-count-label"></span></tt></p>
@@ -121,13 +123,16 @@ function formatDate(isoString) {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString();
 }
 
-	function sanitizeStoryHtml(rawHtml) {
-  return DOMPurify.sanitize(String(rawHtml || ""), {
+function sanitizeStoryHtml(rawStory) {
+  const normalized = String(rawStory || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n/g, "<br>\n");
+
+  return DOMPurify.sanitize(normalized, {
     ALLOWED_TAGS: ["p", "br", "b", "strong", "i", "em", "u", "blockquote", "hr", "div", "span"],
     ALLOWED_ATTR: [],
   });
 }
-
 function buildDisclosureHtml(codes) {
   const hasS = codes.includes("S");
   const hasA = codes.includes("A");
