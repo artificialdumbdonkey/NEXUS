@@ -5,39 +5,67 @@
            <meta charset="UTF-8">
                          <meta name="viewport" content="width=device-width, initial-scale=1.0">
                                     <title>Submit to NEXUS</title>
-			   <link rel="icon" type="image/png" href="NEXUSlogo.png">
+                                    <link rel="icon" type="image/png" href="NEXUSlogo.png">
 
-			   <style>
-				   dialog {
-  max-width: 46ch;
-  width: calc(100% - 2rem);
-  padding: 1rem 1.25rem;
-  border: 1px solid #1a1a1a;
-  background: #fff;
-  color: #1a1a1a;
+                                            <style>
+dialog {
+	max-width: 46ch;
+width:
+	calc(100% - 2rem);
+	padding: 1rem 1.25rem;
+	border: 1px solid #1a1a1a;
+background:
+#fff;
+color:
+#1a1a1a;
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.35);
+background:
+	rgba(0, 0, 0, 0.35);
 }
-				   footer a:link,
-footer a:visited {
-  color: #0000EE;
+footer a:
+link,
+footer a:
+visited {
+color:
+#0000EE;
 }
-				   [contenteditable][data-placeholder]:empty::before {
-  content: attr(data-placeholder);
-  color: #757575;
-  pointer-events: none;
+[contenteditable][data-placeholder]:
+empty::before {
+resize:
+	both;
+content:
+	attr(data-placeholder);
+color:
+#757575;
+pointer-events:
+	none;
+}
+
+#f2 {
+color:
+inherit;
+resize:
+both;
+overflow:
+auto;
+min-height: 15em;
+max-height: 75vh;
+max-width: 100%;
+box-sizing:
+border-box;
+
 }
 
 
 
-			   </style>
-			   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-                                    </head>
-                                    <body>
-                                    <p><tt><a href="index.html"><button type="button">&lt;
+            </head>
+            <body>
+            <p><tt><a href="index.html"><button type="button">&lt;
 - Back to NEXUS</button></a></tt></p>
     <h1><tt>SUBMIT AN ARTICLE TO NEXUS</tt></h1>
 
@@ -50,432 +78,436 @@ footer a:visited {
                               <input id="f1" name="title" type="text" size="30" placeholder="Enter story title" required>
                                         </div>
                                         <br>
-			  							<div>
-  							   <label for="author"><tt>Author: </tt></label>
- 							   <input id="author" name="author" type="text" size="30" placeholder="Anonymous">
-										</div>
-										<br>
                                         <div>
-                                        <label for="cat"><tt>Category:
-	                                                </tt></label>
-	                                                <select id="cat" name="category" required>
-	                                                        <option value="MISC">MISC</option>
-	                                                                <option value="FANFIC">FANFIC</option>
-	                                                                        <option value="FICTION">FICTION</option>
-	                                                                                <option value="NONFICTION/RANTS">NONFICTION/RANTS</option>
-	                                                                                        </select>
-											<div id="fanfic-fields" hidden>
-  <br>
-  <label for="fanfic-medium"><tt>(You don't have to write the basic fanfic info into the article yourself, we will handle it for you!) Fanfic source type: </tt></label>
-  <select id="fanfic-medium" name="fanfic_medium">
-    <option value="Book">Book</option>
-    <option value="Anime">Anime</option>
-    <option value="Manga">Manga</option>
-	<option value="Manhwa">Manhwa</option>
-    <option value="Comic">Comic</option>
-    <option value="Movie">Movie</option>
-    <option value="TV show/series">TV show/series</option>
-    <option value="Other">Other</option>
-  </select>
-  <input id="fanfic-medium-other" name="fanfic_medium_other" type="text" size="20" placeholder="Specify other..." hidden>
-  <br><br>
-  <label for="fanfic-source-title"><tt>Original title (book/anime/manga/manhwa/etc.): </tt></label>
-  <input id="fanfic-source-title" name="fanfic_source_title" type="text" size="30" placeholder="Enter original name">
-</div>
-	                                                                                        </div>
-	                                                                                        <br>
-			   																					<div>
-	                                                                                        <label for="summ1"><tt>basic summary of story</tt></label><br>
-		                                                                                                <textarea id="summ1" name="summ" rows="12" cols="50" placeholder="An inspiring speech by Abraham Lincoln given during the Civil War..." required></textarea>
-		                                                                                                        </div>
-			  																							<br>
-	                                  <div>
-  <label for="f2"><tt>article contents here</tt></label><br>
+                                        <label for="author"><tt>Author: </tt></label>
+	                                                <input id="author" name="author" type="text" size="30" placeholder="Anonymous">
+	                                                        </div>
+	                                                        <br>
+	                                                        <div>
+                                                        <label for="cat"><tt>Category:
+		                                                                </tt></label>
+		                                                                <select id="cat" name="category" required>
+		                                                                        <option value="MISC">MISC</option>
+		                                                                                <option value="FANFIC">FANFIC</option>
+		                                                                                        <option value="FICTION">FICTION</option>
+		                                                                                                <option value="NONFICTION/RANTS">NONFICTION/RANTS</option>
+		                                                                                                        </select>
+		                                                                                                        <div id="fanfic-fields" hidden>
+		                                                                                                                <br>
+		                                                                                                                <label for="fanfic-medium"><tt>(You don't have to write the basic fanfic info into the article yourself, we will handle it for you!) Fanfic source type: </tt></label>
+			                                                                                                                        <select id="fanfic-medium" name="fanfic_medium">
+			                                                                                                                                <option value="Book">Book</option>
+			                                                                                                                                        <option value="Anime">Anime</option>
+			                                                                                                                                                <option value="Manga">Manga</option>
+			                                                                                                                                                        <option value="Manhwa">Manhwa</option>
+			                                                                                                                                                                <option value="Comic">Comic</option>
+			                                                                                                                                                                        <option value="Movie">Movie</option>
+			                                                                                                                                                                                <option value="TV show/series">TV show/series</option>
+			                                                                                                                                                                                        <option value="Other">Other</option>
+			                                                                                                                                                                                                </select>
+			                                                                                                                                                                                                <input id="fanfic-medium-other" name="fanfic_medium_other" type="text" size="20" placeholder="Specify other..." hidden>
+			                                                                                                                                                                                                        <br><br>
+			                                                                                                                                                                                                        <label for="fanfic-source-title"><tt>Original title (book/anime/manga/manhwa/etc.): </tt></label>
+				                                                                                                                                                                                                                <input id="fanfic-source-title" name="fanfic_source_title" type="text" size="30" placeholder="Enter original name">
+				                                                                                                                                                                                                                        </div>
+				                                                                                                                                                                                                                        </div>
+				                                                                                                                                                                                                                        <br>
+				                                                                                                                                                                                                                        <div>
+				                                                                                                                                                                                                                        <label for="summ1"><tt>basic summary of story</tt></label><br>
+					                                                                                                                                                                                                                                <textarea id="summ1" name="summ" rows="12" cols="50" placeholder="An inspiring speech by Abraham Lincoln given during the Civil War..." required></textarea>
+					                                                                                                                                                                                                                                        </div>
+					                                                                                                                                                                                                                                        <br>
+					                                                                                                                                                                                                                                        <div>
+					                                                                                                                                                                                                                                        <label for="f2"><tt>article contents here (note that copying from Google Docs may result in italics/bold/underlining being lost, TextEdit seems to be fine)</tt></label><br>
 
-  <!-- edit bar -->
-  <div id="editor-toolbar" style="margin-bottom: 4px;">
-    <button type="button" data-cmd="bold"><tt><b>B</b></tt></button>
-    <button type="button" data-cmd="italic"><tt><i>I</i></tt></button>
-    <button type="button" data-cmd="underline"><tt><u>U</u></tt></button>
-  </div>
+						                                                                                                                                                                                                                                                <!-- edit bar -->
+						                                                                                                                                                                                                                                                <div id="editor-toolbar" style="margin-bottom: 4px;">
+						                                                                                                                                                                                                                                                        <button type="button" data-cmd="bold"><tt><b>B</b></tt></button>
+						                                                                                                                                                                                                                                                                <button type="button" data-cmd="italic"><tt><i>I</i></tt></button>
+						                                                                                                                                                                                                                                                                        <button type="button" data-cmd="underline"><tt><u>U</u></tt></button>
+						                                                                                                                                                                                                                                                                                </div>
 
-  <!-- rtf? -->
-  <div
-    id="f2"
-    role="textbox"
-    aria-multiline="true"
-    contenteditable="true"
-    data-placeholder="Four score and seven years ago..."
-    style="width: 50ch; min-height: 15em; padding: 6px; border: 1px solid #767676; font-family: monospace; white-space: pre-wrap; overflow-y: auto;"
-  ></div>
-</div>
+						                                                                                                                                                                                                                                                                                <!-- rtf? -->
+						                                                                                                                                                                                                                                                                                <div
+						                                                                                                                                                                                                                                                                                id="f2"
+						                                                                                                                                                                                                                                                                                        role="textbox"
+						                                                                                                                                                                                                                                                                                                aria-multiline="true"
+						                                                                                                                                                                                                                                                                                                        contenteditable="true"
+						                                                                                                                                                                                                                                                                                                                data-placeholder="Four score and seven years ago..."
+						                                                                                                                                                                                                                                                                                                                        style="width: 50ch; min-height: 15em; padding: 6px; border: 1px solid #767676; font-family: monospace; white-space: pre-wrap;"
+						                                                                                                                                                                                                                                                                                                                                ></div>
+						                                                                                                                                                                                                                                                                                                                                </div>
 
-		                                                                                                        <br>
-		                                                                                                        <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
-			  <div class="cf-turnstile" data-sitekey="0x4AAAAAAG9I2BHMMh2y-hzw"></div>
+						                                                                                                                                                                                                                                                                                                                                <br>
+						                                                                                                                                                                                                                                                                                                                                <p id="word-count"><tt>Words: 0 (Min: 150)</tt></p>
+						                                                                                                                                                                                                                                                                                                                                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG9I2BHMMh2y-hzw"></div>
 
-			                                                                                                                <button id="submit-btn" type="submit">Submit Article</button>
-			                                                                                                                        </form>
-<!-- NEW: content warning (actually it isn't new anymore haha)-->
-<dialog id="warnings-dialog">
-  <form id="warnings-confirm-form" method="dialog">
-    <p><tt><strong>content disclosures (step 1 of 2)</strong></tt></p>
-    <p><tt>Does your story about fictional characters include any of the following (even as implications)? Please check all boxes that apply. If you do not tag your story properly, it may be taken down! If you are unsure whether or not to check a box, check it.</tt></p>
+						                                                                                                                                                                                                                                                                                                                                                <button id="submit-btn" type="submit">Submit Article</button>
+						                                                                                                                                                                                                                                                                                                                                                        </form>
+						                                                                                                                                                                                                                                                                                                                                                        <!-- NEW: content warning (actually it isn't new anymore haha)-->
+						                                                                                                                                                                                                                                                                                                                                                        <dialog id="warnings-dialog">
+						                                                                                                                                                                                                                                                                                                                                                                <form id="warnings-confirm-form" method="dialog">
+						                                                                                                                                                                                                                                                                                                                                                                        <p><tt><strong>content disclosures (step 1 of 2)</strong></tt></p>
+						                                                                                                                                                                                                                                                                                                                                                                        <p><tt>Does your story about fictional characters include any of the following (even as implications)? Please check all boxes that apply. If you do not tag your story properly, it may be taken down! If you are unsure whether or not to check a box, check it.</tt></p>
 
-    <p>
-      <label>
-        <input type="checkbox" id="warn-s" value="S">
-        <tt>Suicide or Self-Harm</tt>
-      </label><br>
-      <label>
-        <input type="checkbox" id="warn-a" value="A">
-        <tt>Alcohol or Drugs</tt>
-      </label><br>
-      <label>
-        <input type="checkbox" id="warn-b" value="B">
-        <tt>Bloody or Graphic Content</tt>
-      </label><br>
-<label>
-  <input type="checkbox" id="warn-e" value="E">
-  <tt>Heavy Emotional Themes, Trauma, or Abuse</tt>
-</label>
-			
-<button type="button" id="help-toggle">?</button>
-<div id="help-box" style="display: none;">
-  <tt><strong>Heavy emotional themes</strong> covers intense grief, heartbreak, isolation, manipulation, distress, etc.<br></tt>
-  <tt><strong>Trauma or abuse</strong> covers emotional, physical, or psychological harm, or a lasting aftermath.</tt>
-Light-hearted or comedic conflict; everyday or mild moods and challenges; normal disagreements and friction; bittersweet moments; or suspense do not constitute as "heavy emotional themes" 
-  
-</div>
+							                                                                                                                                                                                                                                                                                                                                                                <p>
+							                                                                                                                                                                                                                                                                                                                                                                <label>
+							                                                                                                                                                                                                                                                                                                                                                                <input type="checkbox" id="warn-s" value="S">
+							                                                                                                                                                                                                                                                                                                                                                                        <tt>Suicide or Self-Harm</tt>
+							                                                                                                                                                                                                                                                                                                                                                                        </label><br>
+							                                                                                                                                                                                                                                                                                                                                                                        <label>
+							                                                                                                                                                                                                                                                                                                                                                                        <input type="checkbox" id="warn-a" value="A">
+							                                                                                                                                                                                                                                                                                                                                                                                <tt>Alcohol or Drugs</tt>
+							                                                                                                                                                                                                                                                                                                                                                                                </label><br>
+							                                                                                                                                                                                                                                                                                                                                                                                <label>
+							                                                                                                                                                                                                                                                                                                                                                                                <input type="checkbox" id="warn-b" value="B">
+							                                                                                                                                                                                                                                                                                                                                                                                        <tt>Bloody or Graphic Content</tt>
+							                                                                                                                                                                                                                                                                                                                                                                                        </label><br>
+							                                                                                                                                                                                                                                                                                                                                                                                        <label>
+							                                                                                                                                                                                                                                                                                                                                                                                        <input type="checkbox" id="warn-e" value="E">
+							                                                                                                                                                                                                                                                                                                                                                                                                <tt>Heavy Emotional Themes, Trauma, or Abuse</tt>
+							                                                                                                                                                                                                                                                                                                                                                                </label>
 
-<script>
-  const btn = document.getElementById('help-toggle');
-  const box = document.getElementById('help-box');
+							                                                                                                                                                                                                                                                                                                                                                                <button type="button" id="help-toggle">?</button>
+							                                                                                                                                                                                                                                                                                                                                                                        <div id="help-box" style="display: none;">
+							                                                                                                                                                                                                                                                                                                                                                                                <tt><strong>Heavy emotional themes</strong> covers intense grief, heartbreak, isolation, manipulation, distress, etc.<br></tt>
+							                                                                                                                                                                                                                                                                                                                                                                <tt><strong>Trauma or abuse</strong> covers emotional, physical, or psychological harm, or a lasting aftermath.</tt>
+							                                                                                                                                                                                                                                                                                                                                                                Light-hearted or comedic conflict; everyday or mild moods and challenges; normal disagreements and friction; bittersweet moments; or suspense do not constitute as "heavy emotional themes"
 
-  btn.addEventListener('click', () => {
-    const isHidden = box.style.display === 'none';
-    box.style.display = isHidden ? 'block' : 'none';
-  });
+								                                                                                                                                                                                                                                                                                                                                                                </div>
+
+								                                                                                                                                                                                                                                                                                                                                                                <script>
+								                                                                                                                                                                                                                                                                                                                                                                const btn = document.getElementById('help-toggle');
+								                                                                                                                                                                                                                                                                                                                                                                const box = document.getElementById('help-box');
+
+								                                                                                                                                                                                                                                                                                                                                                                btn.addEventListener('click', () => {
+								const isHidden = box.style.display === 'none';
+								box.style.display = isHidden ? 'block' : 'none';
+							});
 </script>
 
 </label>
-    </p>
+</p>
 
-    <p><tt>If your story encourages or glorifies suicide/self-harm or the consumption of alcohol/drugs, <b>PLEASE do not</b> publish it on NEXUS.</tt></p>
+<p><tt>If your story encourages or glorifies suicide/self-harm or the consumption of alcohol/drugs, <b>PLEASE do not</b> publish it on NEXUS.</tt></p>
 
-    <p id="warnings-dialog-status"><tt></tt></p>
+<p id="warnings-dialog-status"><tt></tt></p>
 
-    <p>
+      <p>
       <button type="submit" id="next-rules-btn"><tt>Continue to rules</tt></button>
-      <button type="button" id="cancel-warnings-btn"><tt>go back and fix something...</tt></button>
-    </p>
-  </form>
-</dialog>
-										
-<footer>
-	<br>
-	<hr>
-  <p id="article-footer"><tt></tt></p>
-   <a href="https://artificialdumbdonkey.github.io/NEXUS/rules.html" target="_blank" rel="noopener noreferrer">Privacy Policy and Terms of Service</a>
-</footer>
-<!--final publishing! -->
-<dialog id="rules-dialog">
-  <form id="rules-confirm-form" method="dialog">
-    <p><tt><strong>before you publish!!! (step 2 of 2)</strong></tt></p>
-    <p><tt>you <b>MUST</b> check every one of these boxes!</tt></p>
+                               <button type="button" id="cancel-warnings-btn"><tt>go back and fix something...</tt></button>
+                                       </p>
+                                       </form>
+                                       </dialog>
 
-    <p>
-      <label>
-        <input type="checkbox" id="rule-no-banned" required>
-        <tt>my article is <strong>not</strong> made with AI, is not SPAM (not the meat) or low-effort, <b>AND</b> does not contain harassment, hate, NSFW, harmful content, or private/personal info!</tt>
+                                       <footer>
+                                       <br>
+                                       <hr>
+                                       <p id="article-footer"><tt></tt></p>
+                                               <a href="https://artificialdumbdonkey.github.io/NEXUS/rules.html" target="_blank" rel="noopener noreferrer">Privacy Policy and Terms of Service</a>
+                                                       </footer>
+                                                       <!--final publishing! -->
+                                                       <dialog id="rules-dialog">
+                                                               <form id="rules-confirm-form" method="dialog">
+                                                                       <p><tt><strong>before you publish!!! (step 2 of 2)</strong></tt></p>
+                                                                       <p><tt>you <b>MUST</b> check every one of these boxes!</tt></p>
+
+                                                                       <p>
+                                                                       <label>
+                                                                       <input type="checkbox" id="rule-no-banned" required>
+                                                                               <tt>my article is <strong>not</strong> made with AI, is not SPAM (not the meat) or low-effort, <b>AND</b> does not contain harassment, hate, NSFW, harmful content, or private/personal info!</tt>
       </label>
-    </p>
+      </p>
 
-    <p>
+      <p>
       <label>
-        <input type="checkbox" id="rule-rest" required>
-        <tt>I agree to the rest of the <a href="https://artificialdumbdonkey.github.io/NEXUS/rules.html" target="_blank" rel="noopener noreferrer">Privacy Policy and Terms of Service</a> (including possible removal of my article if reported/flagged).</tt>
-      </label>
-    </p>
+      <input type="checkbox" id="rule-rest" required>
+                                <tt>I agree to the rest of the <a href="https://artificialdumbdonkey.github.io/NEXUS/rules.html" target="_blank" rel="noopener noreferrer">Privacy Policy and Terms of Service</a> (including possible removal of my article if reported/flagged).</tt>
+	                                        </label>
+	                                        </p>
 
-    <p id="rules-dialog-status"><tt></tt></p>
+	                                        <p id="rules-dialog-status"><tt></tt></p>
 
-    <p>
-      <button type="submit" id="confirm-publish-btn"><tt>Agree &amp; publish!</tt></button>
-      <button type="button" id="back-to-warnings-btn"><tt>Back</tt></button>
-      <button type="button" id="cancel-publish-btn"><tt>Cancel</tt></button>
-    </p>
-  </form>
-</dialog>
+	                                                <p>
+	                                                <button type="submit" id="confirm-publish-btn"><tt>Agree &amp; publish!</tt></button>
+	      <button type="button" id="back-to-warnings-btn"><tt>Back</tt></button>
+	                               <button type="button" id="cancel-publish-btn"><tt>Cancel</tt></button>
+	                                       </p>
+	                                       </form>
+	                                       </dialog>
 
 
-<script type="module">
-  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+	                                       <script type="module">
+	                                               import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  const supabase = createClient(
-    "https://zcjljunhiipjstsxwizp.supabase.co",
-    "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
-  );
+	      const supabase = createClient(
+	                           "https://zcjljunhiipjstsxwizp.supabase.co",
+	                           "sb_publishable_NNRFGA0SrOR_BKiQwrp1Hg_LIu6R0qS"
+	                       );
 
-  const MIN_WORDS = 150;
-  const form = document.getElementById("nexus-form");
-  const f1 = document.getElementById("f1");
-  const authorInput = document.getElementById("author");
-  const cat = document.getElementById("cat");
-	const summInput = document.getElementById("summ1");
-  const f2 = document.getElementById("f2");
-  const wordCountEl = document.getElementById("word-count");
-  const statusEl = document.getElementById("status-msg");
-  const submitBtn = document.getElementById("submit-btn");
+	      const MIN_WORDS = 150;
+	      const form = document.getElementById("nexus-form");
+	      const f1 = document.getElementById("f1");
+	      const authorInput = document.getElementById("author");
+	      const cat = document.getElementById("cat");
+	      const summInput = document.getElementById("summ1");
+	      const f2 = document.getElementById("f2");
+	      const wordCountEl = document.getElementById("word-count");
+	      const statusEl = document.getElementById("status-msg");
+	      const submitBtn = document.getElementById("submit-btn");
 
-  const warningsDialog = document.getElementById("warnings-dialog");
-  const warningsConfirmForm = document.getElementById("warnings-confirm-form");
-  const warnS = document.getElementById("warn-s");
-  const warnA = document.getElementById("warn-a");
-  const warnB = document.getElementById("warn-b");
-   const warnE = document.getElementById("warn-e");
-  const warningsDialogStatus = document.getElementById("warnings-dialog-status");
-  const backToWarningsBtn = document.getElementById("back-to-warnings-btn");
-  const cancelWarningsBtn = document.getElementById("cancel-warnings-btn");
+	      const warningsDialog = document.getElementById("warnings-dialog");
+	      const warningsConfirmForm = document.getElementById("warnings-confirm-form");
+	      const warnS = document.getElementById("warn-s");
+	      const warnA = document.getElementById("warn-a");
+	      const warnB = document.getElementById("warn-b");
+	      const warnE = document.getElementById("warn-e");
+	      const warningsDialogStatus = document.getElementById("warnings-dialog-status");
+	      const backToWarningsBtn = document.getElementById("back-to-warnings-btn");
+	      const cancelWarningsBtn = document.getElementById("cancel-warnings-btn");
 
-  const rulesDialog = document.getElementById("rules-dialog");
-  const rulesConfirmForm = document.getElementById("rules-confirm-form");
-  const ruleNoBanned = document.getElementById("rule-no-banned");
-  const ruleRest = document.getElementById("rule-rest");
-  const cancelPublishBtn = document.getElementById("cancel-publish-btn");
-  const confirmPublishBtn = document.getElementById("confirm-publish-btn");
-  const rulesDialogStatus = document.getElementById("rules-dialog-status");
-	
+	      const rulesDialog = document.getElementById("rules-dialog");
+	      const rulesConfirmForm = document.getElementById("rules-confirm-form");
+	      const ruleNoBanned = document.getElementById("rule-no-banned");
+	      const ruleRest = document.getElementById("rule-rest");
+	      const cancelPublishBtn = document.getElementById("cancel-publish-btn");
+	      const confirmPublishBtn = document.getElementById("confirm-publish-btn");
+	      const rulesDialogStatus = document.getElementById("rules-dialog-status");
 
-	const fanficFields = document.getElementById("fanfic-fields");
-const fanficMedium = document.getElementById("fanfic-medium");
-const fanficMediumOther = document.getElementById("fanfic-medium-other");
-const fanficSourceTitle = document.getElementById("fanfic-source-title");
-function getPlainStoryText() {
-  return (f2.innerText || "").replace(/\u00a0/g, " ").trim();
-}
+
+	      const fanficFields = document.getElementById("fanfic-fields");
+	      const fanficMedium = document.getElementById("fanfic-medium");
+	      const fanficMediumOther = document.getElementById("fanfic-medium-other");
+	      const fanficSourceTitle = document.getElementById("fanfic-source-title");
+	function getPlainStoryText() {
+	return (f2.innerText || "").replace(/\u00a0/g, " ").trim();
+	}
 
 function getFormattedStoryHtml() {
-  return (f2.innerHTML || "").trim();
+	return (f2.innerHTML || "").trim();
 }
 
 function hasStoryContent() {
-  return getPlainStoryText().length > 0 || /<(hr|blockquote)\b/i.test(f2.innerHTML);
+	return getPlainStoryText().length > 0 || /<(hr|blockquote)\b/i.test(f2.innerHTML);
 }
 
 function updateWordCount() {
-  const words = countWords(getPlainStoryText());
-  wordCountEl.innerHTML = `<tt>Words: ${words} (Min: ${MIN_WORDS})</tt>`;
-  return words;
+	const words = countWords(getPlainStoryText());
+wordCountEl.innerHTML = `<tt>Words:
+	                        ${words} (Min: ${MIN_WORDS})</tt>`;
+	return words;
 }
 
 document.querySelectorAll("#editor-toolbar button[data-cmd]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.execCommand(btn.dataset.cmd, false, null);
-    f2.focus();
-    updateWordCount();
-  });
+	btn.addEventListener("click", () => {
+		document.execCommand(btn.dataset.cmd, false, null);
+		f2.focus();
+		updateWordCount();
+	});
 });
 
 // Replace existing `f2.addEventListener("input", ...)` with:
 f2.addEventListener("input", updateWordCount);
 
 
-	
+
 function syncFanficInputs() {
-  const isFanfic = cat.value === "FANFIC";
-  fanficFields.hidden = !isFanfic;
-  fanficMediumOther.hidden = !(isFanfic && fanficMedium.value === "Other");
+	const isFanfic = cat.value === "FANFIC";
+	fanficFields.hidden = !isFanfic;
+	fanficMediumOther.hidden = !(isFanfic && fanficMedium.value === "Other");
 }
 
 cat.addEventListener("change", syncFanficInputs);
 fanficMedium.addEventListener("change", syncFanficInputs);
 syncFanficInputs();
-	
-  let pendingArticlePayload = null;
 
-  function countWords(text) {
-    const trimmed = text.trim();
-    return trimmed ? trimmed.split(/\s+/).length : 0;
-  }
+let pendingArticlePayload = null;
 
-  function setStatus(msg, color = "black") {
-    statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
-  }
-
-function getSelectedWarnings() {
-  let codes = "";
-  if (warnS.checked) codes += "S";
-  if (warnA.checked) codes += "A";
-  if (warnB.checked) codes += "B";
-  if (warnE.checked) codes += "E";
-  return codes;
+function countWords(text) {
+	const trimmed = text.trim();
+	return trimmed ? trimmed.split(/\s+/).length : 0;
 }
 
-  function clearPendingPublish() {
-    pendingArticlePayload = null;
-    rulesDialog.close();
-    warningsDialog.close();
-  }
+function setStatus(msg, color = "black") {
+	statusEl.innerHTML = `<tt style="color: ${color};">${msg}</tt>`;
+}
+
+function getSelectedWarnings() {
+	let codes = "";
+	if (warnS.checked) codes += "S";
+	if (warnA.checked) codes += "A";
+	if (warnB.checked) codes += "B";
+	if (warnE.checked) codes += "E";
+	return codes;
+}
+
+function clearPendingPublish() {
+	pendingArticlePayload = null;
+	rulesDialog.close();
+	warningsDialog.close();
+}
 
 
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+form.addEventListener("submit", (e) => {
+	e.preventDefault();
 
-    const title = f1.value.trim();
-    const author = authorInput.value.trim() || "Anonymous";
-    const category = cat.value;
+	const title = f1.value.trim();
+	const author = authorInput.value.trim() || "Anonymous";
+	const category = cat.value;
 	const summary = summInput.value.trim();
 
 
-const plainBody = getPlainStoryText();
-let body = getFormattedStoryHtml();
+	const plainBody = getPlainStoryText();
+	let body = getFormattedStoryHtml();
 
-if (!title || !summary || !hasStoryContent()) {
-  setStatus("fill out a title, summary, and story", "red");
-  return;
-}
+	if (!title || !summary || !hasStoryContent()) {
+		setStatus("fill out a title, summary, and story", "red");
+		return;
+	}
 
-if (category === "FANFIC") {
-  const mediumLabel =
-    fanficMedium.value === "Other"
-      ? (fanficMediumOther.value.trim() || "Other")
-      : fanficMedium.value;
-  const sourceTitle = fanficSourceTitle.value.trim();
+	if (category === "FANFIC") {
+		const mediumLabel =
+		    fanficMedium.value === "Other"
+		                           ? (fanficMediumOther.value.trim() || "Other")
+		                           : fanficMedium.value;
+		const sourceTitle = fanficSourceTitle.value.trim();
 
-  if (!sourceTitle) {
-    setStatus("please enter the original name of the work for fanfic.", "red");
-    return;
-  }
+		if (!sourceTitle) {
+			setStatus("please enter the original name of the work for fanfic.", "red");
+			return;
+		}
 
-  const fanficHeader = `<p>[Fanfic | ${mediumLabel}: ${sourceTitle}]</p>`;
-  body = `${fanficHeader}\n${body}`;
-}
+		const fanficHeader = `<p>[Fanfic | ${mediumLabel}: ${sourceTitle}]</p>`;
+		body = `${fanficHeader}\n${body}`;
+	}
 
-const word_count = countWords(plainBody);
+	const word_count = countWords(plainBody);
 
-if (word_count < MIN_WORDS) {
-  setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
-  return;
-}
+	if (word_count < MIN_WORDS) {
+		setStatus(`word count minimum is ${MIN_WORDS} words (currently ${word_count}).`, "red");
+		return;
+	}
 
 
-pendingArticlePayload = { title, author, category, summary, body, word_count };
-    warnS.checked = false;
-    warnA.checked = false;
-    warnB.checked = false;
-	  warnE.checked = false;
-    warningsDialogStatus.innerHTML = "<tt></tt>";
-    ruleNoBanned.checked = false;
-    ruleRest.checked = false;
-    confirmPublishBtn.disabled = false;
-    rulesDialogStatus.innerHTML = "<tt></tt>";
-    warningsDialog.showModal();
-  });
+	pendingArticlePayload = { title, author, category, summary, body, word_count };
+	warnS.checked = false;
+	warnA.checked = false;
+	warnB.checked = false;
+	warnE.checked = false;
+	warningsDialogStatus.innerHTML = "<tt></tt>";
+	ruleNoBanned.checked = false;
+	ruleRest.checked = false;
+	confirmPublishBtn.disabled = false;
+	rulesDialogStatus.innerHTML = "<tt></tt>";
+	warningsDialog.showModal();
+});
 
-  cancelWarningsBtn.addEventListener("click", clearPendingPublish);
-  cancelPublishBtn.addEventListener("click", clearPendingPublish);
+cancelWarningsBtn.addEventListener("click", clearPendingPublish);
+cancelPublishBtn.addEventListener("click", clearPendingPublish);
 
-  rulesDialog.addEventListener("click", (e) => {
-    if (e.target === rulesDialog) clearPendingPublish();
-  });
+rulesDialog.addEventListener("click", (e) => {
+	if (e.target === rulesDialog) clearPendingPublish();
+});
 
-  warningsDialog.addEventListener("click", (e) => {
-    if (e.target === warningsDialog) clearPendingPublish();
-  });
+warningsDialog.addEventListener("click", (e) => {
+	if (e.target === warningsDialog) clearPendingPublish();
+});
 
-  warningsConfirmForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!pendingArticlePayload) return;
+warningsConfirmForm.addEventListener("submit", (e) => {
+	e.preventDefault();
+	if (!pendingArticlePayload) return;
 
-    warningsDialog.close();
-    rulesDialogStatus.innerHTML = "<tt></tt>";
-    rulesDialog.showModal();
-  });
+	warningsDialog.close();
+	rulesDialogStatus.innerHTML = "<tt></tt>";
+	rulesDialog.showModal();
+});
 
-  backToWarningsBtn.addEventListener("click", () => {
-    rulesDialog.close();
-    warningsDialog.showModal();
-  });
+backToWarningsBtn.addEventListener("click", () => {
+	rulesDialog.close();
+	warningsDialog.showModal();
+});
 
-  rulesConfirmForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!pendingArticlePayload) return;
+rulesConfirmForm.addEventListener("submit", async (e) => {
+	e.preventDefault();
+	if (!pendingArticlePayload) return;
 
-    if (!ruleNoBanned.checked || !ruleRest.checked) {
-      rulesDialogStatus.innerHTML = "<tt>please check all boxes first!</tt>";
-      return;
-    }
+	if (!ruleNoBanned.checked || !ruleRest.checked) {
+		rulesDialogStatus.innerHTML = "<tt>please check all boxes first!</tt>";
+		return;
+	}
 
-    const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
-    if (!captchaToken) {
-      rulesDialogStatus.innerHTML = "<tt>Bot check expired or missing. Please close and try again.</tt>";
-      return;
-    }
+	const captchaToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+	if (!captchaToken) {
+		rulesDialogStatus.innerHTML = "<tt>Bot check expired or missing. Please close and try again.</tt>";
+		return;
+	}
 
-    const finalPayload = {
-      ...pendingArticlePayload,
-      content_warnings: getSelectedWarnings(),
-    };
+	const finalPayload = {
+		...pendingArticlePayload,
+content_warnings:
+		getSelectedWarnings(),
+	};
 
-    submitBtn.disabled = true;
-    confirmPublishBtn.disabled = true;
-    backToWarningsBtn.disabled = true;
-    rulesDialogStatus.innerHTML = "<tt>Verifying &amp; publishing...</tt>";
-    setStatus("publishing to NEXUS...", "black");
+	submitBtn.disabled = true;
+	confirmPublishBtn.disabled = true;
+	backToWarningsBtn.disabled = true;
+	rulesDialogStatus.innerHTML = "<tt>Verifying &amp; publishing...</tt>";
+	setStatus("publishing to NEXUS...", "black");
 
-    // 1. Verify Turnstile token via Supabase Anonymous Auth
-    const { error: authError } = await supabase.auth.signInAnonymously({
-      options: { captchaToken }
-    });
+	// 1. Verify Turnstile token via Supabase Anonymous Auth
+const { error: authError } = await supabase.auth.signInAnonymously({
+options: { captchaToken }
+	});
 
-    if (authError) {
-      backToWarningsBtn.disabled = false;
-      confirmPublishBtn.disabled = false;
-      submitBtn.disabled = false;
-      if (window.turnstile) window.turnstile.reset();
-      rulesDialogStatus.innerHTML = `<tt>Security check failed: ${authError.message}</tt>`;
-      return;
-    }
+	if (authError) {
+		backToWarningsBtn.disabled = false;
+		confirmPublishBtn.disabled = false;
+		submitBtn.disabled = false;
+		if (window.turnstile) window.turnstile.reset();
+rulesDialogStatus.innerHTML = `<tt>Security check failed:
+		                              ${authError.message}</tt>`;
+		return;
+	}
 
-    // 2. Insert the article row
-    const { data, error } = await supabase
-      .from("articles")
-      .insert([finalPayload])
-      .select("id")
-      .single();
+	// 2. Insert the article row
+	const { data, error } = await supabase
+	                        .from("articles")
+	                        .insert([finalPayload])
+	                        .select("id")
+	                        .single();
 
-    backToWarningsBtn.disabled = false;
-    if (window.turnstile) window.turnstile.reset();
+	backToWarningsBtn.disabled = false;
+	if (window.turnstile) window.turnstile.reset();
 
-    if (error) {
-      confirmPublishBtn.disabled = false;
-      submitBtn.disabled = false;
-      rulesDialogStatus.innerHTML = `<tt>Could not publish: ${error.message}</tt>`;
-      setStatus("could not submit article. please check your input and try again!", "red");
-      return;
-    }
+	if (error) {
+		confirmPublishBtn.disabled = false;
+		submitBtn.disabled = false;
+rulesDialogStatus.innerHTML = `<tt>Could not publish:
+		                              ${error.message}</tt>`;
+		setStatus("could not submit article. please check your input and try again!", "red");
+		return;
+	}
 
-    pendingArticlePayload = null;
-    rulesDialog.close();
-    form.reset();
-f2.innerHTML = "";
-updateWordCount();
+	pendingArticlePayload = null;
+	rulesDialog.close();
+	form.reset();
+	f2.innerHTML = "";
+	updateWordCount();
 
-    fanficMediumOther.value = "";
-    fanficSourceTitle.value = "";
-    syncFanficInputs();
-	  
-    wordCountEl.innerHTML = `<tt>Words: 0 (Min: ${MIN_WORDS})</tt>`;
-    setStatus(
-      `published! <a href="article.html?id=${encodeURIComponent(data.id)}">view your article</a> or <a href="index.html">return to NEXUS</a>.`,
-      "green"
-    );
-    submitBtn.disabled = false;
-  });
+	fanficMediumOther.value = "";
+	fanficSourceTitle.value = "";
+	syncFanficInputs();
+
+	wordCountEl.innerHTML = `<tt>Words: 0 (Min: ${MIN_WORDS})</tt>`;
+	setStatus(
+	    `published! <a href="article.html?id=${encodeURIComponent(data.id)}">view your article</a> or <a href="index.html">return to NEXUS</a>.`,
+	    "green"
+	);
+	submitBtn.disabled = false;
+});
 
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3653e051f4164f6c8fa1eca1dc04b1dc"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
-</html>
+        </body>
+        </html>
