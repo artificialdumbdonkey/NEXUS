@@ -151,6 +151,10 @@ border-box;
 						                                                                                                                                                                                                                                                                                                                                                                        <p><tt>Does your story about fictional characters include any of the following (even as implications)? Please check all boxes that apply. If you do not tag your story properly, it may be taken down! If you are unsure whether or not to check a box, check it.</tt></p>
 
 							                                                                                                                                                                                                                                                                                                                                                                <p>
+							                                                                                                                                                                                                                                                                                                                                                                    <input type="checkbox" id="warn-l" value="L">
+<label><tt>Strong Language</tt>
+</label><br>
+
 							                                                                                                                                                                                                                                                                                                                                                                <label>
 							                                                                                                                                                                                                                                                                                                                                                                <input type="checkbox" id="warn-s" value="S">
 							                                                                                                                                                                                                                                                                                                                                                                        <tt>Suicide or Self-Harm</tt>
@@ -167,14 +171,13 @@ border-box;
 							                                                                                                                                                                                                                                                                                                                                                                                        <input type="checkbox" id="warn-e" value="E">
 							                                                                                                                                                                                                                                                                                                                                                                                                <tt>Heavy Emotional Themes, Trauma, or Abuse</tt>
 							                                                                                                                                                                                                                                                                                                                                                                </label>
-
 							                                                                                                                                                                                                                                                                                                                                                                <button type="button" id="help-toggle">?</button>
 							                                                                                                                                                                                                                                                                                                                                                                        <div id="help-box" style="display: none;">
 							                                                                                                                                                                                                                                                                                                                                                                                <tt><strong>Heavy emotional themes</strong> covers intense grief, heartbreak, isolation, manipulation, distress, etc.<br></tt>
 							                                                                                                                                                                                                                                                                                                                                                                <tt><strong>Trauma or abuse</strong> covers emotional, physical, or psychological harm, or a lasting aftermath.</tt>
-							                                                                                                                                                                                                                                                                                                                                                                Light-hearted or comedic conflict; everyday or mild moods and challenges; normal disagreements and friction; bittersweet moments; or suspense do not constitute as "heavy emotional themes"
-
+							                                                                                                                                                                                                                                                                                                                                                                <tt>Light-hearted or comedic conflict; everyday or mild moods and challenges; normal disagreements and friction; bittersweet moments; or suspense do not constitute as "heavy emotional themes"</tt>
 								                                                                                                                                                                                                                                                                                                                                                                </div>
+
 
 								                                                                                                                                                                                                                                                                                                                                                                <script>
 								                                                                                                                                                                                                                                                                                                                                                                const btn = document.getElementById('help-toggle');
@@ -186,8 +189,6 @@ border-box;
 							});
 </script>
 
-</label>
-</p>
 
 <p><tt>If your story encourages or glorifies suicide/self-harm or the consumption of alcohol/drugs, <b>PLEASE do not</b> publish it on NEXUS.</tt></p>
 
@@ -262,6 +263,7 @@ border-box;
 	      const warnA = document.getElementById("warn-a");
 	      const warnB = document.getElementById("warn-b");
 	      const warnE = document.getElementById("warn-e");
+ const warnL = document.getElementById("warn-l");
 	      const warningsDialogStatus = document.getElementById("warnings-dialog-status");
 	      const backToWarningsBtn = document.getElementById("back-to-warnings-btn");
 	      const cancelWarningsBtn = document.getElementById("cancel-warnings-btn");
@@ -395,6 +397,7 @@ form.addEventListener("submit", (e) => {
 	warnA.checked = false;
 	warnB.checked = false;
 	warnE.checked = false;
+	warnL.checked = false;
 	warningsDialogStatus.innerHTML = "<tt></tt>";
 	ruleNoBanned.checked = false;
 	ruleRest.checked = false;
@@ -413,10 +416,20 @@ rulesDialog.addEventListener("click", (e) => {
 warningsDialog.addEventListener("click", (e) => {
 	if (e.target === warningsDialog) clearPendingPublish();
 });
-
 warningsConfirmForm.addEventListener("submit", (e) => {
 	e.preventDefault();
 	if (!pendingArticlePayload) return;
+
+	const strongLangNotice = "<p><strong>This article may contain strong language. User discretion is advised.</strong></p>";
+	const suffix = `\n${strongLangNotice}`;
+
+	if (warnL.checked) {
+		if (!pendingArticlePayload.body.endsWith(strongLangNotice)) {
+			pendingArticlePayload.body = `${pendingArticlePayload.body}${suffix}`;
+		}
+	} else if (pendingArticlePayload.body.endsWith(suffix)) {
+		pendingArticlePayload.body = pendingArticlePayload.body.slice(0, -suffix.length);
+	}
 
 	warningsDialog.close();
 	rulesDialogStatus.innerHTML = "<tt></tt>";
