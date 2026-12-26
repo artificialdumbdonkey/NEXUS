@@ -127,8 +127,19 @@ function formatDate(isoString) {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString();
 }
 
-function sanitizeStoryHtml(rawStory) {
-  const clean = DOMPurify.sanitize(String(rawStory || ""), {
+function sanitizeStoryHtml(rawStory) { //man i have replaced this so many times im starting to question my sanity
+  const input = String(rawStory || "").replace(/\r\n?/g, "\n").trim();
+  if (!input) return "";
+
+  const hasHtmlTags = /<\/?[a-z][\s\S]*?>/i.test(input);
+  const prepared = hasHtmlTags
+    ? input
+    : input
+        .split(/\n{2,}/)
+        .map((block) => `<p>${block.replace(/\n/g, "<br>")}</p>`)
+        .join("");
+
+  const clean = DOMPurify.sanitize(prepared, {
     ALLOWED_TAGS: ["p", "br", "b", "strong", "i", "em", "u", "blockquote", "hr", "div", "span"],
     ALLOWED_ATTR: [],
   });
@@ -136,7 +147,6 @@ function sanitizeStoryHtml(rawStory) {
   const container = document.createElement("div");
   container.innerHTML = clean;
 
-  //AHHHH why was adding italics so much work
   container.querySelectorAll("p, div").forEach((el) => {
     const text = (el.textContent || "").replace(/\u00a0/g, "").trim();
     const hasVoid = el.querySelector("hr, br");
