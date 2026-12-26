@@ -21,7 +21,11 @@ footer a:visited {
   }
 #body {
   font-size: 1.05rem;
+  font-family: monospace;
+}
 
+#body p {
+  margin: 0 0 0.85em 0;
 }
   footer {
     font-size: 0.92rem;
@@ -59,7 +63,7 @@ dialog::backdrop {
 <p><tt><a href="index.html"><button type="button">&lt;- Back to NEXUS</button></a> <span id="cat-label"></span> <span id="word-count-label"></span></tt></p>
                                       <h1 id="title"><tt>Loading...</tt></h1>
 																			<div id="content-gate" hidden></div>
-                                              <p id="body"><tt></tt></p>
+                                              <div id="body"><tt></tt></div>
 							
 <hr>
 <footer>
@@ -124,14 +128,26 @@ function formatDate(isoString) {
 }
 
 function sanitizeStoryHtml(rawStory) {
-  const normalized = String(rawStory || "")
-    .replace(/\r\n?/g, "\n")
-    .replace(/\n/g, "<br>\n");
-
-  return DOMPurify.sanitize(normalized, {
+  const clean = DOMPurify.sanitize(String(rawStory || ""), {
     ALLOWED_TAGS: ["p", "br", "b", "strong", "i", "em", "u", "blockquote", "hr", "div", "span"],
     ALLOWED_ATTR: [],
   });
+
+  const container = document.createElement("div");
+  container.innerHTML = clean;
+
+  //AHHHH why was adding italics so much work
+  container.querySelectorAll("p, div").forEach((el) => {
+    const text = (el.textContent || "").replace(/\u00a0/g, "").trim();
+    const hasVoid = el.querySelector("hr, br");
+    if (!text && !hasVoid) {
+      el.remove();
+    }
+  });
+
+  container.querySelectorAll("br + br").forEach((br) => br.remove());
+
+  return container.innerHTML.trim();
 }
 function buildDisclosureHtml(codes) {
   const hasS = codes.includes("S");
@@ -226,7 +242,7 @@ async function loadArticle() {
   document.getElementById("cat-label").textContent = `| Category: ${art.category}`;
   document.getElementById("title").innerHTML = `<tt>${escapeHtml(art.title)}</tt>`;
   document.getElementById("word-count-label").textContent = art.word_count != null ? `| Word count: ${art.word_count}` : "";
-  bodyEl.innerHTML = `<tt>${sanitizeStoryHtml(art.body)}</tt>`;
+bodyEl.innerHTML = sanitizeStoryHtml(art.body);
 
 
 bodyEl.hidden = true;
