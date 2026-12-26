@@ -1,74 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-           <head>
+<style>
+  dialog {
+    max-width: 46ch;
+    width: calc(100% - 2rem);
+    padding: 1rem 1.25rem;
+    border: 1px solid #1a1a1a;
+    background: #fff;
+    color: #1a1a1a;
+  }
 
-           <meta charset="UTF-8">
-                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                                    <title>Submit to NEXUS</title>
-                                    <link rel="icon" type="image/png" href="NEXUSlogo.png">
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+  }
 
-                                            <style>
-dialog {
-	max-width: 46ch;
-width:
-	calc(100% - 2rem);
-	padding: 1rem 1.25rem;
-	border: 1px solid #1a1a1a;
-background:
-#fff;
-color:
-#1a1a1a;
-}
+  footer a:link,
+  footer a:visited {
+    color: #0000EE;
+  }
 
-dialog::backdrop {
-background:
-	rgba(0, 0, 0, 0.35);
-}
-footer a:
-link,
-footer a:
-visited {
-color:
-#0000EE;
-}
-[contenteditable][data-placeholder]:
-empty::before {
-resize:
-	both;
-content:
-	attr(data-placeholder);
-color:
-#757575;
-pointer-events:
-	none;
-}
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: #757575;
+    pointer-events: none;
+  }
 
-#f2 {
-  color: inherit;
-  resize: both;
-  overflow: auto;
-  min-height: 8em;
-  max-height: 60vh;
-  max-width: 100%;
-  line-height: 1.4;
-  box-sizing: border-box;
-}
+  #f2 {
+    width: 50ch;
+    min-height: 8em;
+    max-height: 60vh;
+    max-width: 100%;
+    padding: 6px;
+    border: 1px solid #767676;
+    font-family: monospace;
+    white-space: pre-wrap;
+    line-height: 1.4;
+    color: inherit;
+    resize: both;
+    overflow: auto;
+    box-sizing: border-box;
+  }
 
-#f2 p {
-  margin: 0 0 0.75em 0;
-}
+  #f2 p {
+    margin: 0 0 0.75em 0;
+  }
 
-#f2 p:empty,
-#f2 p:has(> br:only-child) {
-  display: none;
-}
+  #f2 p:empty {
+    display: none;
+  }
 
-#f2 .big-gap {
-  margin-top: 2em;
-}
-
-
-
+  #f2 .big-gap {
+    margin-top: 2em;
+  }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
