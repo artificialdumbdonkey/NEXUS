@@ -44,18 +44,27 @@ pointer-events:
 }
 
 #f2 {
-color:
-inherit;
-resize:
-both;
-overflow:
-auto;
-min-height: 15em;
-max-height: 75vh;
-max-width: 100%;
-box-sizing:
-border-box;
+  color: inherit;
+  resize: both;
+  overflow: auto;
+  min-height: 8em;
+  max-height: 60vh;
+  max-width: 100%;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
 
+#f2 p {
+  margin: 0 0 0.75em 0;
+}
+
+#f2 p:empty,
+#f2 p:has(> br:only-child) {
+  display: none;
+}
+
+#f2 .big-gap {
+  margin-top: 2em;
 }
 
 
@@ -286,7 +295,30 @@ border-box;
 	}
 
 function getFormattedStoryHtml() {
-	return (f2.innerHTML || "").trim();
+  const temp = document.createElement("div");
+  temp.innerHTML = f2.innerHTML || "";
+
+  // Remove empty paragraphs / <p><br></p> blocks
+  temp.querySelectorAll("p, div").forEach((el) => {
+    const text = (el.textContent || "").replace(/\u00a0/g, "").trim();
+    const hasMediaOrRule = el.querySelector("img, hr, blockquote, pre, code, table");
+    if (!text && !hasMediaOrRule) {
+      el.remove();
+    }
+  });
+
+  // Strip noisy inline styles/classes/fonts while keeping basic formatting
+  temp.querySelectorAll("*").forEach((el) => {
+    el.removeAttribute("style");
+    el.removeAttribute("class");
+    if (el.tagName === "FONT") {
+      const span = document.createElement("span");
+      span.innerHTML = el.innerHTML;
+      el.replaceWith(span);
+    }
+  });
+
+  return temp.innerHTML.trim();
 }
 
 function hasStoryContent() {
